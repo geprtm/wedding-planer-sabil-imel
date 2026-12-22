@@ -401,12 +401,13 @@
             const stamp = getActorStamp();
             let row;
 
+            const upperCategory = String(input.category || '').trim().toUpperCase();
             if (isEdit) {
                 const idx = state.budgetRows.findIndex((r) => r.id === input.id);
                 if (idx < 0) return;
                 row = Object.assign({}, state.budgetRows[idx], {
                     event: input.event,
-                    category: input.category,
+                    category: upperCategory,
                     vendor: input.vendor,
                     contact: input.contact,
                     disiapkan: input.disiapkan,
@@ -422,7 +423,7 @@
                     is_default: false,
                     sort_order: state.budgetRows.length + 1,
                     event: input.event,
-                    category: input.category,
+                    category: upperCategory,
                     vendor: input.vendor,
                     contact: input.contact,
                     disiapkan: input.disiapkan,
@@ -469,7 +470,7 @@
         async function deleteBudgetRow(id) {
             if (!syncManager.canWrite()) throw new Error('Role Viewer hanya dapat melihat data.');
             const target = state.budgetRows.find((r) => r.id === id);
-            if (!target || target.is_default) return;
+            if (!target) return;
             state.budgetRows = state.budgetRows.filter((r) => r.id !== id);
             saveLocal();
             onRender();
@@ -480,6 +481,12 @@
                 op: 'delete'
             });
             await flushNow();
+            await logActivity(
+                'budget',
+                'Kategori Budget Dihapus',
+                getActorName() + ' menghapus ' + target.category + ' (' + target.event + ')',
+                id
+            );
         }
 
         async function saveTask(input) {

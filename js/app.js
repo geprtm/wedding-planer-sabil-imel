@@ -122,7 +122,7 @@
             if (el.type !== 'hidden') el.disabled = !canWrite;
         });
         document.getElementById('save-budget-sheet-btn').classList.toggle('hidden', !canWrite);
-        document.getElementById('delete-budget-sheet-btn').classList.toggle('hidden', !canWrite || !row || Boolean(row.is_default));
+        document.getElementById('delete-budget-sheet-btn').classList.toggle('hidden', !canWrite || !row);
 
         ui.openModal('budget-sheet');
     }

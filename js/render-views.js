@@ -79,6 +79,9 @@
             const hRole = document.getElementById('home-user-role');
             if (hRole) hRole.textContent = weddingRole;
 
+            const drawerBudgetBadge = document.getElementById('drawer-budget-count');
+            if (drawerBudgetBadge) drawerBudgetBadge.textContent = state.budgetRows.length + ' Item';
+
             const unread = store.getUnreadNotifCount();
             const nBadge = document.getElementById('notif-unread-badge');
             if (nBadge) {
@@ -369,7 +372,7 @@
                     '<span class="fp-badge fp-badge-mono">' + ui.esc(row.event) + '</span>' +
                     '<span class="fp-badge ' + badgeClass + '">' + badgeText + '</span>' +
                     '</div>' +
-                    '<h3 class="mt-1.5 truncate text-[15px] font-bold t-primary">' + ui.esc(row.category) + '</h3>' +
+                    '<h3 class="mt-1.5 truncate text-[15px] font-bold uppercase tracking-wide t-primary">' + ui.esc(String(row.category || '').toUpperCase()) + '</h3>' +
                     '<p class="truncate text-[11.5px] t-muted">' + (row.vendor ? ui.esc(row.vendor) : 'Ketuk untuk isi vendor dan nominal') + '</p>' +
                     '</div>' +
                     '<svg class="mt-1 h-4 w-4 shrink-0 t-muted" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">' +
