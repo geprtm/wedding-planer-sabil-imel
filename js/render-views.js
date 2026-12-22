@@ -5,7 +5,7 @@
     const ui = global.WPUi;
 
     const EVENT_COLORS = {
-        LAM: '#0EA5E9',
+        LAMARAN: '#0EA5E9',
         AKAD: '#16A34A',
         RESEPSI: '#F59E0B',
         HONEYMOON: '#8B5CF6'
@@ -345,7 +345,12 @@
             if (!list) return;
 
             if (!filtered.length) {
-                list.innerHTML = '<div class="fp-glass-card p-6 text-center text-[13px] t-muted">Belum ada item budget pada event ini.</div>';
+                const evLabel = filters.budget === 'ALL' ? '' : ' ' + ui.esc(filters.budget);
+                list.innerHTML =
+                    '<div class="fp-glass-card p-6 text-center space-y-3">' +
+                    '<p class="text-[13px] t-muted">Belum ada item budget untuk' + (evLabel || ' event ini') + '.</p>' +
+                    (canWrite ? '<button type="button" data-quick-add-budget="1" class="fp-btn fp-btn-primary">+ Tambah Item' + evLabel + '</button>' : '') +
+                    '</div>';
                 return;
             }
 

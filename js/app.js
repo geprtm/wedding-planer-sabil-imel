@@ -336,6 +336,10 @@
 
         document.getElementById('add-budget-btn').addEventListener('click', () => openBudgetSheet(null));
         document.getElementById('budget-cards-list').addEventListener('click', (e) => {
+            if (e.target.closest('[data-quick-add-budget]')) {
+                openBudgetSheet(null);
+                return;
+            }
             const btn = e.target.closest('[data-open-budget]');
             if (btn) openBudgetSheet(btn.dataset.openBudget);
         });

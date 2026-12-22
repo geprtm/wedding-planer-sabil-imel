@@ -20,12 +20,16 @@
         }));
     }
 
+    function normalizeEventName(ev) {
+        return ev === 'LAM' ? 'LAMARAN' : (ev || 'RESEPSI');
+    }
+
     function createInitialState() {
         return {
             coupleName: 'Sabil dan Imel',
             weddingDate: '2027-09-12',
             totalBudget: 0,
-            eventBudgets: { LAM: 0, AKAD: 0, RESEPSI: 0, HONEYMOON: 0 },
+            eventBudgets: { LAMARAN: 0, AKAD: 0, RESEPSI: 0, HONEYMOON: 0 },
             budgetRows: createDefaultBudgetRows(),
             tasks: cfg.DEFAULT_TASKS.map((t) => Object.assign({ workspace_id: cfg.WORKSPACE_ID }, t)),
             guests: [],
@@ -39,11 +43,24 @@
             const raw = localStorage.getItem(cfg.STORAGE_KEY_STATE);
             if (!raw) return createInitialState();
             const parsed = JSON.parse(raw);
+            const rawEv = parsed.eventBudgets || {};
+            const migratedEv = {
+                LAMARAN: Number(rawEv.LAMARAN != null ? rawEv.LAMARAN : rawEv.LAM) || 0,
+                AKAD: Number(rawEv.AKAD) || 0,
+                RESEPSI: Number(rawEv.RESEPSI) || 0,
+                HONEYMOON: Number(rawEv.HONEYMOON) || 0
+            };
+            const rows = Array.isArray(parsed.budgetRows) && parsed.budgetRows.length
+                ? parsed.budgetRows.map((r) => Object.assign({}, r, { event: normalizeEventName(r.event) }))
+                : createDefaultBudgetRows();
+            const guests = Array.isArray(parsed.guests)
+                ? parsed.guests.map((g) => Object.assign({}, g, { event: normalizeEventName(g.event) }))
+                : [];
             return Object.assign(createInitialState(), parsed, {
-                eventBudgets: Object.assign({ LAM: 0, AKAD: 0, RESEPSI: 0, HONEYMOON: 0 }, parsed.eventBudgets || {}),
-                budgetRows: Array.isArray(parsed.budgetRows) && parsed.budgetRows.length ? parsed.budgetRows : createDefaultBudgetRows(),
+                eventBudgets: migratedEv,
+                budgetRows: rows,
                 tasks: Array.isArray(parsed.tasks) ? parsed.tasks : createInitialState().tasks,
-                guests: Array.isArray(parsed.guests) ? parsed.guests : [],
+                guests: guests,
                 notifications: Array.isArray(parsed.notifications) ? parsed.notifications : []
             });
         } catch (err) {
@@ -713,7 +730,7 @@
                 return;
             }
             state.totalBudget = 0;
-            state.eventBudgets = { LAM: 0, AKAD: 0, RESEPSI: 0, HONEYMOON: 0 };
+            state.eventBudgets = { LAMARAN: 0, AKAD: 0, RESEPSI: 0, HONEYMOON: 0 };
             state.budgetRows = createDefaultBudgetRows();
             state.tasks = state.tasks.map((t) => Object.assign({}, t, { vendor: '', target_date: '', note: '', done: false, updated_by_name: '' }));
             state.guests = [];
@@ -728,7 +745,13 @@
             state.coupleName = imported.coupleName || state.coupleName;
             state.weddingDate = imported.weddingDate || state.weddingDate;
             state.totalBudget = Number(imported.totalBudget) || 0;
-            state.eventBudgets = Object.assign({ LAM: 0, AKAD: 0, RESEPSI: 0, HONEYMOON: 0 }, imported.eventBudgets || {});
+            const impEv = imported.eventBudgets || {};
+            state.eventBudgets = {
+                LAMARAN: Number(impEv.LAMARAN != null ? impEv.LAMARAN : impEv.LAM) || 0,
+                AKAD: Number(impEv.AKAD) || 0,
+                RESEPSI: Number(impEv.RESEPSI) || 0,
+                HONEYMOON: Number(impEv.HONEYMOON) || 0
+            };
 
             if (Array.isArray(imported.budgetRows) && imported.budgetRows.length) {
                 state.budgetRows = imported.budgetRows.map((r, idx) => ({
@@ -736,8 +759,8 @@
                     workspace_id: cfg.WORKSPACE_ID,
                     is_default: Boolean(r.is_default != null ? r.is_default : r.isDefault),
                     sort_order: Number(r.sort_order) || idx + 1,
-                    event: r.event || 'RESEPSI',
-                    category: r.category || 'Lainnya',
+                    event: normalizeEventName(r.event),
+                    category: String(r.category || 'LAINNYA').trim().toUpperCase(),
                     vendor: r.vendor || '',
                     contact: r.contact || '',
                     disiapkan: Number(r.disiapkan) || 0,

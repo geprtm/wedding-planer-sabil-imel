@@ -11,7 +11,7 @@
         STORAGE_KEY_THEME: 'wp_theme_mode_v1',
         STORAGE_KEY_PRIVACY: 'wp_privacy_mode_v1',
         STORAGE_KEY_NOTIF_READ: 'wp_notif_read_at_v1',
-        DEFAULT_EVENTS: ['LAM', 'AKAD', 'RESEPSI', 'HONEYMOON'],
+        DEFAULT_EVENTS: ['LAMARAN', 'AKAD', 'RESEPSI', 'HONEYMOON'],
         DEFAULT_BUDGET_CATEGORIES: [
             { id: 'default_1', sortOrder: 1, event: 'RESEPSI', category: 'MAKE UP' },
             { id: 'default_2', sortOrder: 2, event: 'RESEPSI', category: 'MC + WO' },
