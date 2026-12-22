@@ -82,6 +82,16 @@
         <!-- ==================== MAIN CONTENT AREA ==================== -->
         <main class="flex-1 min-h-0 flex flex-col">
 
+            <!-- Pull-to-Refresh Indicator (Tarik ke bawah untuk muat ulang) -->
+            <div id="wp-ptr-wrap" aria-live="polite">
+                <div id="wp-ptr-pill">
+                    <svg id="wp-ptr-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    <span id="wp-ptr-text">Tarik untuk perbarui</span>
+                </div>
+            </div>
+
             <!-- SCREEN 1: BERANDA (HOME) -->
             <section id="view-home" class="wp-screen ios-scroll-content space-y-4">
 
@@ -89,22 +99,15 @@
                 <div class="fp-glass-hero p-4 space-y-3.5">
                     <div class="flex items-center justify-between gap-2">
                         <span class="fp-badge fp-badge-green">Menuju Hari Bahagia</span>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" id="btn-home-sync" aria-label="Muat ulang data" class="fp-icon-btn" style="width: 34px; height: 34px;">
-                                <svg width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                                </svg>
-                            </button>
-                            <button type="button" id="btn-toggle-privacy" aria-label="Sembunyikan atau tampilkan nominal" aria-pressed="false" class="fp-icon-btn" style="width: 34px; height: 34px;">
-                                <svg id="icon-eye-open" class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                                </svg>
-                                <svg id="icon-eye-closed" class="w-4 h-4 hidden" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
-                                </svg>
-                            </button>
-                        </div>
+                        <button type="button" id="btn-toggle-privacy" aria-label="Sembunyikan atau tampilkan nominal" aria-pressed="false" class="fp-icon-btn" style="width: 34px; height: 34px;">
+                            <svg id="icon-eye-open" class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                            <svg id="icon-eye-closed" class="w-4 h-4 hidden" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                            </svg>
+                        </button>
                     </div>
 
                     <div class="flex items-center justify-between gap-3">
@@ -353,11 +356,11 @@
                 <!-- Profil Pernikahan -->
                 <div class="fp-glass-card p-4 space-y-3">
                     <h2 class="fp-font-pixel text-[10.5px] t-muted">Profil Pernikahan</h2>
-                    <div>
+                    <div class="min-w-0">
                         <label for="setting-couple-name" class="mb-1 block text-[12px] font-semibold t-secondary">Nama Pasangan</label>
                         <input id="setting-couple-name" type="text" class="fp-input font-semibold">
                     </div>
-                    <div>
+                    <div class="min-w-0 overflow-hidden">
                         <label for="setting-wedding-date" class="mb-1 block text-[12px] font-semibold t-secondary">Tanggal Pernikahan</label>
                         <input id="setting-wedding-date" type="date" class="fp-input font-semibold">
                     </div>
@@ -741,7 +744,7 @@
                                 <option value="Umum">Umum</option>
                             </select>
                         </div>
-                        <div>
+                        <div class="min-w-0 overflow-hidden">
                             <label for="edit-task-date" class="mb-1 block text-[11px] font-semibold t-secondary">Target Tanggal</label>
                             <input id="edit-task-date" type="date" class="fp-input">
                         </div>

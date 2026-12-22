@@ -255,15 +255,14 @@
             renderer.renderAll();
         });
 
-        // Manual Refresh / Retry
-        const runManualSync = async () => {
-            ui.showToast('Memuat data terbaru...');
+        // Pull-to-Refresh & Offline Banner Retry
+        const runRefresh = async () => {
             const res = await store.pullAll();
             if (res && res.ok) ui.showToast('Data diperbarui');
             else ui.showToast('Gagal memuat data. Cek koneksi internet.', true);
         };
-        document.getElementById('btn-sync-retry').addEventListener('click', runManualSync);
-        document.getElementById('btn-home-sync').addEventListener('click', runManualSync);
+        document.getElementById('btn-sync-retry').addEventListener('click', runRefresh);
+        ui.bindPullToRefresh(runRefresh);
 
         // Notifications Modal
         document.getElementById('btn-open-notif').addEventListener('click', () => {

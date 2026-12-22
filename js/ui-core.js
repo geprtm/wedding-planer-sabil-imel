@@ -286,6 +286,118 @@
         setInterval(tick, 15000);
     }
 
+    function bindPullToRefresh(onRefresh) {
+        const wrap = document.getElementById('wp-ptr-wrap');
+        const icon = document.getElementById('wp-ptr-icon');
+        const textEl = document.getElementById('wp-ptr-text');
+        if (!wrap || !icon || !textEl || typeof onRefresh !== 'function') return;
+
+        const TRIGGER_PX = 54;
+        const MAX_PULL = 82;
+        let isRefreshing = false;
+        let dragging = false;
+        let activeScroller = null;
+        let startY = 0;
+        let pullDist = 0;
+        let rafPending = false;
+
+        function paintPull() {
+            rafPending = false;
+            wrap.style.height = pullDist + 'px';
+            wrap.style.opacity = String(Math.min(1, pullDist / 36));
+            icon.style.transform = 'rotate(' + Math.round(pullDist * 4.5) + 'deg)';
+            textEl.textContent = pullDist >= TRIGGER_PX ? 'Lepas untuk perbarui' : 'Tarik untuk perbarui';
+        }
+
+        function resetPull() {
+            wrap.classList.remove('ptr-dragging', 'ptr-refreshing');
+            wrap.style.height = '0px';
+            wrap.style.opacity = '0';
+            icon.style.transform = 'rotate(0deg)';
+            pullDist = 0;
+            activeScroller = null;
+        }
+
+        function startPull(scroller, clientY) {
+            if (isRefreshing || scroller.scrollTop > 1) return;
+            dragging = true;
+            activeScroller = scroller;
+            startY = clientY;
+            pullDist = 0;
+            wrap.classList.add('ptr-dragging');
+        }
+
+        function movePull(clientY) {
+            if (!dragging || isRefreshing || !activeScroller) return;
+            if (activeScroller.scrollTop > 1) {
+                dragging = false;
+                resetPull();
+                return;
+            }
+            const delta = clientY - startY;
+            if (delta <= 0) {
+                if (pullDist !== 0) {
+                    pullDist = 0;
+                    if (!rafPending) { rafPending = true; requestAnimationFrame(paintPull); }
+                }
+                return;
+            }
+            pullDist = Math.min(MAX_PULL, delta * 0.45);
+            if (!rafPending) { rafPending = true; requestAnimationFrame(paintPull); }
+        }
+
+        async function endPull() {
+            if (!dragging) return;
+            dragging = false;
+            wrap.classList.remove('ptr-dragging');
+
+            if (pullDist >= TRIGGER_PX && !isRefreshing) {
+                isRefreshing = true;
+                wrap.classList.add('ptr-refreshing');
+                wrap.style.height = '48px';
+                wrap.style.opacity = '1';
+                textEl.textContent = 'Memperbarui...';
+                const startTs = Date.now();
+                try {
+                    await onRefresh();
+                    const elapsed = Date.now() - startTs;
+                    if (elapsed < 420) {
+                        await new Promise((r) => setTimeout(r, 420 - elapsed));
+                    }
+                } finally {
+                    isRefreshing = false;
+                    resetPull();
+                }
+            } else {
+                resetPull();
+            }
+        }
+
+        document.querySelectorAll('.wp-screen').forEach((scroller) => {
+            scroller.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches.length === 1) startPull(scroller, e.touches[0].clientY);
+            }, { passive: true });
+            scroller.addEventListener('touchmove', (e) => {
+                if (dragging && e.touches && e.touches.length === 1) movePull(e.touches[0].clientY);
+            }, { passive: true });
+            scroller.addEventListener('touchend', endPull, { passive: true });
+            scroller.addEventListener('touchcancel', endPull, { passive: true });
+
+            scroller.addEventListener('mousedown', (e) => {
+                if (e.button === 0 && !e.target.closest('button, input, select, textarea, a, label')) {
+                    startPull(scroller, e.clientY);
+                }
+            });
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (dragging) movePull(e.clientY);
+        });
+        window.addEventListener('mouseup', () => {
+            if (dragging) endPull();
+        });
+    }
+
     function bindGlobalUIEvents() {
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeTopmostOverlay();
@@ -336,6 +448,7 @@
         switchTab,
         getActiveTab: () => activeTab,
         bindScrollCompact,
+        bindPullToRefresh,
         startDesktopClock,
         bindGlobalUIEvents
     };
