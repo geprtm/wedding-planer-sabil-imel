@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta id="meta-theme-color" name="theme-color" content="#F5F6F8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Sabil & Imel">
+    <title>Wedding Planner: Sabil &amp; Imel</title>
+
+    <script>
+        (function () {
+            try {
+                var mode = localStorage.getItem('wp_theme_mode_v1') || 'system';
+                var isDark = mode === 'dark' || (mode === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+                var meta = document.getElementById('meta-theme-color');
+                if (meta) meta.setAttribute('content', isDark ? '#0B0C10' : '#F5F6F8');
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="fp-theme">
+
+    <!-- ==================== MOBILE APP SHELL (iOS LIQUID GLASS) ==================== -->
+    <div id="phone-shell">
+
+        <!-- Desktop Preview Status Bar & Dynamic Island -->
+        <div id="desktop-status-bar" aria-hidden="true">
+            <span id="desktop-clock">00:00</span>
+            <div id="desktop-dynamic-island"></div>
+            <div class="flex items-center gap-1.5 t-primary">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M2 18h2v2H2v-2zm4-3h2v5H6v-5zm4-3h2v8h-2v-8zm4-3h2v11h-2V9zm4-3h2v14h-2V6z"/></svg>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18a2 2 0 110 4 2 2 0 010-4zm-4.95-2.83a7 7 0 019.9 0l-1.42 1.42a5 5 0 00-7.06 0l-1.42-1.42zm-2.83-2.83a11 11 0 0115.56 0l-1.41 1.41a9 9 0 00-12.74 0l-1.41-1.41z"/></svg>
+                <div class="w-5 h-2.5 rounded-[3px] border border-current p-[1.5px] flex items-center opacity-80">
+                    <div class="w-full h-full bg-current rounded-[1.5px]"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TOP LIQUID GLASS NAVBAR ==================== -->
+        <header id="ios-top-header" class="fp-navbar px-4 shrink-0 z-30">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <button type="button" id="btn-open-drawer" aria-label="Buka menu navigasi" class="fp-icon-btn shrink-0">
+                        <svg width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h12"/>
+                        </svg>
+                    </button>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <h1 id="main-header-title" class="fp-font-display text-[14.5px] t-primary leading-none truncate">SABIL &amp; IMEL</h1>
+                            <span id="main-header-badge" class="fp-badge fp-badge-mono">BERANDA</span>
+                        </div>
+                        <p id="main-header-subtitle" class="text-[11px] t-muted font-medium truncate mt-0.5">Wedding Planner</p>
+                    </div>
+                </div>
+
+                <button type="button" id="btn-open-notif" aria-label="Buka pusat notifikasi" class="fp-icon-btn relative shrink-0">
+                    <svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                    <span id="notif-unread-badge" class="hidden absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#EF4444] text-white text-[9px] font-extrabold flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Sync Status Banner -->
+        <div id="sync-status-banner" class="hidden px-3.5 py-2 shrink-0 z-20 flex items-center justify-between gap-2 border-b border-soft" style="background: var(--fp-amber-soft);">
+            <span id="sync-status-text" class="text-[11px] font-bold t-amber truncate">Menyinkronkan...</span>
+            <button type="button" id="btn-sync-retry" class="fp-chip-btn shrink-0" style="min-height: 30px; padding: 3px 10px;">Coba Lagi</button>
+        </div>
+
+        <!-- ==================== MAIN CONTENT AREA ==================== -->
+        <main class="flex-1 min-h-0 flex flex-col">
+
+            <!-- SCREEN 1: BERANDA (HOME) -->
+            <section id="view-home" class="wp-screen ios-scroll-content space-y-4">
+
+                <!-- Hero Countdown & Summary Card -->
+                <div class="fp-glass-hero p-4 space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="fp-badge fp-badge-green">MENUJU HARI BAHAGIA</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" id="btn-home-sync" aria-label="Sinkronkan sekarang" class="fp-icon-btn" style="width: 32px; height: 32px;">
+                                <svg width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                            </button>
+                            <button type="button" id="btn-toggle-privacy" aria-label="Sembunyikan atau tampilkan nominal" aria-pressed="false" class="fp-icon-btn" style="width: 32px; height: 32px;">
+                                <svg id="icon-eye-open" class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                                <svg id="icon-eye-closed" class="w-4 h-4 hidden" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <h2 id="dash-couple-name" class="fp-font-display fp-text-gradient text-[22px] leading-tight truncate">Sabil dan Imel</h2>
+                            <p id="dash-date-text" class="text-[12.5px] font-semibold t-muted mt-0.5">12 September 2027</p>
+                        </div>
+                        <div class="flex h-[70px] w-[74px] shrink-0 flex-col items-center justify-center rounded-2xl" style="background: var(--fp-ink); color: var(--fp-ink-on);">
+                            <span id="dash-countdown-days" class="tabular-nums text-[22px] font-extrabold leading-none">0</span>
+                            <span class="mt-1 text-[9px] font-bold uppercase tracking-wider opacity-85">Hari</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between border-t border-soft pt-2.5 text-[11px]">
+                        <span class="font-semibold t-muted">Status Cloud</span>
+                        <span class="inline-flex items-center gap-1.5 font-bold t-primary">
+                            <span id="home-sync-dot" class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                            <span id="home-sync-text">Tersinkron Supabase</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Active User Card -->
+                <div class="fp-glass-card p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div id="home-user-avatar" class="w-10 h-10 rounded-full flex items-center justify-center text-[13px] font-extrabold text-white shrink-0" style="background: #111318;">S</div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span id="home-user-greeting" class="text-[13.5px] font-bold t-primary truncate">Halo, Tim</span>
+                                <span id="home-user-role" class="fp-badge fp-badge-mono">Tim</span>
+                            </div>
+                            <p id="home-user-email" class="text-[11px] t-muted truncate mt-0.5"></p>
+                        </div>
+                    </div>
+                    <button type="button" data-goto="setting" class="fp-chip-btn shrink-0">Tim</button>
+                </div>
+
+                <!-- Ringkasan Keuangan & Grafik Donut -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between px-1">
+                        <h2 class="fp-font-pixel text-[9.5px] t-muted">RINGKASAN BUDGET</h2>
+                        <button type="button" data-goto="budget" class="text-[11.5px] font-bold t-primary underline">Kelola Budget</button>
+                    </div>
+
+                    <!-- Grafik Donut Ringkasan Budget -->
+                    <div class="fp-glass-card p-4 space-y-3.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-[13px] font-bold t-primary">Grafik Ringkasan Budget</p>
+                                <p id="home-donut-subtitle" class="text-[11px] t-muted truncate">Proporsi pembayaran terhadap anggaran</p>
+                            </div>
+                            <div id="home-donut-mode" class="grid grid-cols-2 gap-0.5 p-0.5 rounded-full bg-subtle shrink-0">
+                                <button type="button" data-donut-mode="status" aria-pressed="true" class="fp-theme-pill active text-center" style="min-height: 28px; padding: 3px 9px; font-size: 10px;">Status</button>
+                                <button type="button" data-donut-mode="event" aria-pressed="false" class="fp-theme-pill text-center" style="min-height: 28px; padding: 3px 9px; font-size: 10px;">Event</button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="wp-donut-wrap shrink-0" aria-hidden="true">
+                                <svg id="home-donut-svg" class="wp-donut-svg" width="128" height="128" viewBox="0 0 128 128">
+                                    <circle class="wp-donut-track" cx="64" cy="64" r="48" fill="none" stroke-width="14"></circle>
+                                    <g id="home-donut-segments" transform="rotate(-90 64 64)"></g>
+                                </svg>
+                                <div class="wp-donut-center">
+                                    <span id="home-donut-pct" class="tabular-nums text-[19px] font-extrabold t-primary leading-none">0%</span>
+                                    <span id="home-donut-center-label" class="mt-1 text-[9.5px] font-semibold t-muted leading-tight text-center">Terbayar</span>
+                                </div>
+                            </div>
+
+                            <div id="home-donut-legend" class="min-w-0 flex-1 space-y-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="fp-glass-card p-3.5">
+                            <p class="text-[10.5px] font-semibold t-muted">Total Anggaran</p>
+                            <p id="dash-total-budget" class="tabular-nums text-[15px] font-extrabold t-primary mt-0.5">Rp 0</p>
+                        </div>
+                        <div class="fp-glass-card p-3.5">
+                            <p class="text-[10.5px] font-semibold t-muted">Total Deal / Aktual</p>
+                            <p id="dash-total-actual" class="tabular-nums text-[15px] font-extrabold t-primary mt-0.5">Rp 0</p>
+                        </div>
+                        <div class="fp-glass-card p-3.5">
+                            <p class="text-[10.5px] font-semibold t-muted">Sudah Dibayar</p>
+                            <p id="dash-total-paid" class="tabular-nums text-[15px] font-extrabold t-green mt-0.5">Rp 0</p>
+                        </div>
+                        <div class="fp-glass-card p-3.5">
+                            <p class="text-[10.5px] font-semibold t-muted">Sisa Tanggungan</p>
+                            <p id="dash-total-debt" class="tabular-nums text-[15px] font-extrabold t-amber mt-0.5">Rp 0</p>
+                        </div>
+                    </div>
+                    <div class="fp-glass-card p-3.5 flex items-center justify-between gap-2">
+                        <span class="text-[12px] font-semibold t-secondary">Sisa Dana (Anggaran dikurangi Deal)</span>
+                        <span id="dash-total-remaining" class="tabular-nums text-[15px] font-extrabold t-green">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Modul & Akses Cepat -->
+                <div class="space-y-2.5">
+                    <h2 class="px-1 fp-font-pixel text-[9.5px] t-muted">MODUL PERENCANAAN</h2>
+
+                    <button type="button" data-goto="budget" class="fp-glass-card fp-glass-card-interactive w-full p-3.5 text-left flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-[14px] font-bold t-primary">Budget Tracker</p>
+                            <p id="home-stat-budget-sub" class="tabular-nums text-[11.5px] t-muted mt-0.5">17 kategori · Dibayar Rp 0</p>
+                        </div>
+                        <span class="fp-badge fp-badge-mono shrink-0">BUKA</span>
+                    </button>
+
+                    <button type="button" data-goto="tasks" class="fp-glass-card fp-glass-card-interactive w-full p-3.5 text-left space-y-2">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-[14px] font-bold t-primary">Checklist Tugas</p>
+                                <p id="home-stat-tasks-sub" class="tabular-nums text-[11.5px] t-muted mt-0.5">0 / 0 selesai (0%)</p>
+                            </div>
+                            <span class="fp-badge fp-badge-green shrink-0">PROGRES</span>
+                        </div>
+                        <div class="h-2 w-full overflow-hidden rounded-full bg-subtle">
+                            <div id="home-task-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--fp-green);"></div>
+                        </div>
+                    </button>
+
+                    <button type="button" data-goto="guests" class="fp-glass-card fp-glass-card-interactive w-full p-3.5 text-left flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-[14px] font-bold t-primary">Daftar Tamu &amp; RSVP</p>
+                            <p id="home-stat-guests-sub" class="tabular-nums text-[11.5px] t-muted mt-0.5">0 diundang · 0 hadir · 0 belum kirim</p>
+                        </div>
+                        <span class="fp-badge fp-badge-amber shrink-0">RSVP</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SCREEN 2: BUDGET TRACKER -->
+            <section id="view-budget" class="wp-screen hidden ios-scroll-content space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                    <p class="text-[12px] font-semibold t-muted">Ketuk kartu kategori untuk edit nominal</p>
+                    <button type="button" id="add-budget-btn" class="fp-btn fp-btn-primary py-2 px-3.5">+ Kategori</button>
+                </div>
+
+                <!-- Total, Compact Donut & Per-Event Budgets -->
+                <div class="fp-glass-card p-3.5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="wp-donut-wrap wp-donut-sm shrink-0" aria-hidden="true">
+                            <svg id="budget-donut-svg" class="wp-donut-svg" width="84" height="84" viewBox="0 0 84 84">
+                                <circle class="wp-donut-track" cx="42" cy="42" r="32" fill="none" stroke-width="10"></circle>
+                                <g id="budget-donut-segments" transform="rotate(-90 42 42)"></g>
+                            </svg>
+                            <div class="wp-donut-center">
+                                <span id="budget-donut-pct" class="tabular-nums text-[13px] font-extrabold t-primary leading-none">0%</span>
+                                <span class="mt-0.5 text-[8px] font-semibold t-muted">Lunas</span>
+                            </div>
+                        </div>
+
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                            <label for="total-budget-input" class="block fp-font-pixel text-[9px] t-muted">TOTAL ANGGARAN</label>
+                            <div class="relative">
+                                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[11.5px] font-bold t-muted">Rp</span>
+                                <input id="total-budget-input" type="text" inputmode="numeric" placeholder="0" class="fp-input tabular-nums pl-9 pr-3 text-right font-extrabold">
+                            </div>
+                            <p id="budget-summary-actual" class="tabular-nums text-[11px] t-muted truncate">Deal: Rp 0 · Dibayar: Rp 0</p>
+                        </div>
+                    </div>
+
+                    <div id="budget-donut-pills" class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-soft pt-2.5 text-[10.5px]"></div>
+
+                    <div class="border-t border-soft pt-3">
+                        <p class="mb-2 fp-font-pixel text-[9px] t-muted">ANGGARAN PER EVENT</p>
+                        <div id="event-budgets-list" class="grid grid-cols-2 gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- Event Filter Pills -->
+                <div id="budget-filter-pills" class="no-scrollbar flex gap-1.5 overflow-x-auto pb-0.5">
+                    <button type="button" data-filter="ALL" class="fp-chip-btn active shrink-0">Semua</button>
+                    <button type="button" data-filter="LAM" class="fp-chip-btn shrink-0">LAM</button>
+                    <button type="button" data-filter="AKAD" class="fp-chip-btn shrink-0">AKAD</button>
+                    <button type="button" data-filter="RESEPSI" class="fp-chip-btn shrink-0">RESEPSI</button>
+                    <button type="button" data-filter="HONEYMOON" class="fp-chip-btn shrink-0">HONEYMOON</button>
+                </div>
+
+                <div id="budget-cards-list" class="space-y-2.5"></div>
+            </section>
+
+            <!-- SCREEN 3: CHECKLIST TUGAS -->
+            <section id="view-tasks" class="wp-screen hidden ios-scroll-content space-y-3.5">
+                <div class="fp-glass-card p-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <p class="fp-font-pixel text-[9px] t-muted">PROGRES PERSIAPAN</p>
+                            <p id="task-progress-text" class="mt-1 text-[13.5px] font-bold t-primary">0 dari 0 tugas selesai</p>
+                        </div>
+                        <span id="task-progress-pct" class="tabular-nums fp-font-display text-[20px] t-green">0%</span>
+                    </div>
+                    <div class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-subtle">
+                        <div id="task-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--fp-green);"></div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                    <div id="task-filter-pills" class="flex gap-1.5">
+                        <button type="button" data-tfilter="ALL" class="fp-chip-btn active">Semua</button>
+                        <button type="button" data-tfilter="OPEN" class="fp-chip-btn">Belum</button>
+                        <button type="button" data-tfilter="DONE" class="fp-chip-btn">Selesai</button>
+                    </div>
+                    <button type="button" id="add-task-btn" class="fp-btn fp-btn-primary py-2 px-3.5">+ Tugas</button>
+                </div>
+
+                <div id="tasks-list" class="space-y-2.5"></div>
+            </section>
+
+            <!-- SCREEN 4: DAFTAR TAMU -->
+            <section id="view-guests" class="wp-screen hidden ios-scroll-content space-y-3.5">
+                <div class="fp-glass-card grid grid-cols-4 divide-x border-soft py-3 text-center">
+                    <div>
+                        <p id="guest-stat-total" class="tabular-nums text-[18px] font-extrabold t-primary">0</p>
+                        <p class="text-[10px] font-semibold t-muted">Diundang</p>
+                    </div>
+                    <div>
+                        <p id="guest-stat-hadir" class="tabular-nums text-[18px] font-extrabold t-green">0</p>
+                        <p class="text-[10px] font-semibold t-muted">Hadir</p>
+                    </div>
+                    <div>
+                        <p id="guest-stat-ragu" class="tabular-nums text-[18px] font-extrabold t-amber">0</p>
+                        <p class="text-[10px] font-semibold t-muted">Ragu</p>
+                    </div>
+                    <div>
+                        <p id="guest-stat-unsent" class="tabular-nums text-[18px] font-extrabold t-primary">0</p>
+                        <p class="text-[10px] font-semibold t-muted">Blm Kirim</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-2">
+                    <div class="fp-search-wrap flex-1">
+                        <svg class="fp-search-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <label for="guest-search-input" class="sr-only">Cari nama atau nomor tamu</label>
+                        <input id="guest-search-input" type="search" placeholder="Cari nama atau nomor tamu..." class="fp-input fp-search-input">
+                    </div>
+                    <button type="button" id="add-guest-btn" class="fp-btn fp-btn-primary shrink-0 px-3.5">+ Tamu</button>
+                </div>
+
+                <div id="guest-filter-pills" class="no-scrollbar flex gap-1.5 overflow-x-auto pb-0.5">
+                    <button type="button" data-gfilter="ALL" class="fp-chip-btn active shrink-0">Semua</button>
+                    <button type="button" data-gfilter="Keluarga Pria" class="fp-chip-btn shrink-0">Keluarga Pria</button>
+                    <button type="button" data-gfilter="Keluarga Wanita" class="fp-chip-btn shrink-0">Keluarga Wanita</button>
+                    <button type="button" data-gfilter="Teman Pria" class="fp-chip-btn shrink-0">Teman Pria</button>
+                    <button type="button" data-gfilter="Teman Wanita" class="fp-chip-btn shrink-0">Teman Wanita</button>
+                </div>
+
+                <div id="guests-list" class="space-y-2.5"></div>
+            </section>
+
+            <!-- SCREEN 5: SETTING, TIM & BACKUP -->
+            <section id="view-setting" class="wp-screen hidden ios-scroll-content space-y-4">
+
+                <!-- Profil Pernikahan -->
+                <div class="fp-glass-card p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="fp-font-pixel text-[9.5px] t-muted">PROFIL PERNIKAHAN</h2>
+                        <span id="setting-sb-status" class="fp-badge fp-badge-green">Tersinkron Supabase</span>
+                    </div>
+                    <div>
+                        <label for="setting-couple-name" class="mb-1 block text-[11.5px] font-semibold t-secondary">Nama Pasangan</label>
+                        <input id="setting-couple-name" type="text" class="fp-input font-semibold">
+                    </div>
+                    <div>
+                        <label for="setting-wedding-date" class="mb-1 block text-[11.5px] font-semibold t-secondary">Tanggal Pernikahan</label>
+                        <input id="setting-wedding-date" type="date" class="fp-input font-semibold">
+                    </div>
+                </div>
+
+                <!-- Profil Saya -->
+                <div class="fp-glass-card p-4 space-y-3">
+                    <h2 class="fp-font-pixel text-[9.5px] t-muted">PROFIL AKUN SAYA</h2>
+                    <div>
+                        <label for="setting-profile-name" class="mb-1 block text-[11.5px] font-semibold t-secondary">Nama Tampilan</label>
+                        <input id="setting-profile-name" type="text" class="fp-input">
+                    </div>
+                    <div>
+                        <label for="setting-profile-wrole" class="mb-1 block text-[11.5px] font-semibold t-secondary">Peran di Pernikahan</label>
+                        <select id="setting-profile-wrole" class="fp-input">
+                            <option value="Mempelai Pria">Mempelai Pria</option>
+                            <option value="Mempelai Wanita">Mempelai Wanita</option>
+                            <option value="Keluarga Pria">Keluarga Pria</option>
+                            <option value="Keluarga Wanita">Keluarga Wanita</option>
+                            <option value="WO / Panitia">WO / Panitia</option>
+                            <option value="Tim">Tim</option>
+                        </select>
+                    </div>
+                    <button type="button" id="save-profile-btn" class="fp-btn fp-btn-primary w-full">Simpan Profil</button>
+                </div>
+
+                <!-- Anggota Tim Workspace -->
+                <div class="fp-glass-card p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="fp-font-pixel text-[9.5px] t-muted">ANGGOTA TIM SUPABASE</h2>
+                        <span id="team-members-count" class="fp-badge fp-badge-mono">0 ANGGOTA</span>
+                    </div>
+                    <p class="text-[11.5px] t-muted leading-relaxed">
+                        Akses khusus tim internal. Akun anggota dibuat oleh admin melalui Supabase Dashboard, lalu peran aksesnya diatur di sini.
+                    </p>
+                    <div id="team-members-list" class="space-y-2"></div>
+                </div>
+
+                <!-- Tema Tampilan -->
+                <div class="fp-glass-card p-4 space-y-2.5">
+                    <h2 class="fp-font-pixel text-[9.5px] t-muted">TEMA TAMPILAN</h2>
+                    <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-subtle">
+                        <button type="button" class="fp-theme-pill active text-center" data-theme-mode="system">Sistem</button>
+                        <button type="button" class="fp-theme-pill text-center" data-theme-mode="light">Terang</button>
+                        <button type="button" class="fp-theme-pill text-center" data-theme-mode="dark">Gelap</button>
+                    </div>
+                </div>
+
+                <!-- Backup & Akun -->
+                <div class="fp-glass-card p-4 space-y-2.5">
+                    <h2 class="fp-font-pixel text-[9.5px] t-muted">BACKUP DATA &amp; AKUN</h2>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="export-json-btn" class="fp-btn fp-btn-glass w-full">Export JSON</button>
+                        <label class="fp-btn fp-btn-glass w-full text-center">
+                            <span>Import JSON</span>
+                            <input id="import-json-input" type="file" accept=".json,application/json" class="hidden">
+                        </label>
+                    </div>
+                    <button type="button" id="setting-logout-btn" class="fp-btn fp-btn-glass w-full">Keluar dari Akun</button>
+                </div>
+
+                <!-- Reset Data -->
+                <div class="fp-glass-card p-4 space-y-2.5">
+                    <h2 class="fp-font-pixel text-[9.5px] t-muted">RESET DATA</h2>
+                    <button type="button" id="open-reset-btn" class="fp-btn fp-btn-danger w-full">Reset Semua Value ke 0</button>
+                    <p class="text-[11px] t-muted leading-relaxed">
+                        Mengosongkan angka anggaran, vendor, tamu, dan progres tugas ke 0. Nama pasangan, tanggal nikah, 4 Event, dan 17 kategori default tetap tersimpan.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <!-- ==================== FLOATING 5-TAB BOTTOM BAR ==================== -->
+        <div id="ios-floating-tabbar-wrap">
+            <nav id="ios-floating-tabbar" aria-label="Navigasi Utama">
+                <button type="button" class="ios-tab-item active" data-screen="home" aria-label="Beranda">
+                    <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <span>Home</span>
+                </button>
+                <button type="button" class="ios-tab-item" data-screen="budget" aria-label="Budget">
+                    <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3"/>
+                    </svg>
+                    <span>Budget</span>
+                </button>
+                <button type="button" class="ios-tab-item" data-screen="tasks" aria-label="Tugas">
+                    <div class="relative">
+                        <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span id="tab-tasks-badge" class="hidden absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full text-[9px] font-bold flex items-center justify-center" style="background: var(--fp-ink); color: var(--fp-ink-on);">0</span>
+                    </div>
+                    <span>Tugas</span>
+                </button>
+                <button type="button" class="ios-tab-item" data-screen="guests" aria-label="Tamu">
+                    <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span>Tamu</span>
+                </button>
+                <button type="button" class="ios-tab-item" data-screen="setting" aria-label="Setting">
+                    <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span>Setting</span>
+                </button>
+            </nav>
+        </div>
+
+        <div id="desktop-home-indicator" aria-hidden="true"></div>
+
+        <!-- ==================== SLIDE-OUT DRAWER (MENU STRIP 3) ==================== -->
+        <div id="nav-drawer-overlay" aria-hidden="true">
+            <aside id="nav-drawer-panel" class="px-4 overflow-y-auto no-scrollbar justify-between gap-4" aria-label="Menu Samping">
+                <div class="space-y-3.5 pt-2">
+                    <div class="rounded-[20px] bg-soft p-3.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                                <div id="drawer-user-avatar" class="w-10 h-10 rounded-full flex items-center justify-center font-extrabold text-[13px] shrink-0" style="background: var(--fp-ink); color: var(--fp-ink-on);">S</div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-1.5">
+                                        <span id="drawer-user-name" class="text-[13px] font-bold t-primary truncate">Pengguna</span>
+                                        <span id="drawer-user-role-badge" class="hidden fp-badge fp-badge-mono shrink-0">MEMBER</span>
+                                    </div>
+                                    <div id="drawer-user-email" class="text-[10.5px] t-muted truncate"></div>
+                                </div>
+                            </div>
+                            <button type="button" id="btn-close-drawer" aria-label="Tutup menu" class="fp-icon-btn shrink-0" style="width: 32px; height: 32px;">
+                                <svg width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="px-2 pb-1 fp-font-pixel text-[9px] t-muted">MENU UTAMA</div>
+                        <button type="button" class="drawer-nav-item active" data-drawer-screen="home">
+                            <span>Beranda</span>
+                            <span class="text-[10px] opacity-70">Ringkasan</span>
+                        </button>
+                        <button type="button" class="drawer-nav-item" data-drawer-screen="budget">
+                            <span>Budget Tracker</span>
+                            <span class="fp-badge fp-badge-mono">17 ITEM</span>
+                        </button>
+                        <button type="button" class="drawer-nav-item" data-drawer-screen="tasks">
+                            <span>Checklist Tugas</span>
+                            <span class="fp-badge fp-badge-green">PROGRES</span>
+                        </button>
+                        <button type="button" class="drawer-nav-item" data-drawer-screen="guests">
+                            <span>Daftar Tamu</span>
+                            <span class="fp-badge fp-badge-amber">RSVP</span>
+                        </button>
+                        <button type="button" class="drawer-nav-item" data-drawer-screen="setting">
+                            <span>Setting &amp; Tim</span>
+                            <span class="text-[10px] opacity-70">Cloud</span>
+                        </button>
+                    </div>
+
+                    <!-- Theme Switcher -->
+                    <div class="rounded-[18px] bg-soft p-3 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="fp-font-pixel text-[9px] t-muted">TEMA TAMPILAN</span>
+                            <span id="drawer-theme-hint" class="text-[10px] font-semibold t-muted">Ikuti HP</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-subtle">
+                            <button type="button" class="fp-theme-pill active text-center" data-theme-mode="system">Sistem</button>
+                            <button type="button" class="fp-theme-pill text-center" data-theme-mode="light">Terang</button>
+                            <button type="button" class="fp-theme-pill text-center" data-theme-mode="dark">Gelap</button>
+                        </div>
+                    </div>
+
+                    <!-- Supabase Cloud Status -->
+                    <div class="rounded-[18px] bg-soft p-3 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="fp-font-pixel text-[9px] t-muted">CLOUD SUPABASE</span>
+                        </div>
+                        <p id="drawer-cloud-status" class="text-[12px] font-bold t-green">Tersinkron Supabase</p>
+                        <button type="button" id="btn-drawer-sync" class="fp-btn fp-btn-primary w-full py-2 text-[10px]">
+                            Sinkronkan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5 pt-2 border-t border-soft shrink-0">
+                    <button type="button" id="btn-drawer-logout" class="fp-btn fp-btn-danger w-full py-2.5 text-[10.5px]">
+                        Keluar
+                    </button>
+                    <div class="flex items-center justify-between px-1 text-[10px] t-muted">
+                        <span class="fp-font-pixel text-[8.5px]">SABIL &amp; IMEL</span>
+                        <span class="font-semibold">Versi 1.0</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- ==================== LIVE IN-APP NOTIFICATION BANNER ==================== -->
+        <div id="live-notif-banner" role="status" aria-live="polite">
+            <button type="button" id="live-notif-card" class="fp-glass-modal w-full p-3 flex items-center gap-2.5 text-left">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: var(--fp-green-soft); color: var(--fp-green-text);">
+                    <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div id="live-notif-title" class="text-[11.5px] font-bold t-primary truncate">Pembaruan Tim</div>
+                    <div id="live-notif-body" class="text-[10.5px] t-muted truncate">Aktivitas baru tercatat</div>
+                </div>
+                <span class="fp-badge fp-badge-green shrink-0">BARU</span>
+            </button>
+        </div>
+
+        <!-- ==================== AUTH OVERLAY (EMAIL & PASSWORD ONLY) ==================== -->
+        <div id="auth-overlay" style="background: var(--fp-bg-base); background-image: var(--fp-shell-grad);">
+            <div id="auth-stage">
+                <div class="text-center space-y-2.5">
+                    <div class="fp-logo-glass rounded-[24px] mx-auto" style="width: 76px; height: 76px;">
+                        <svg width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="fp-font-display text-[19px] t-primary leading-tight">SABIL &amp; IMEL</h2>
+                        <p class="text-[11.5px] t-muted mt-0.5">Wedding Planner · Sinkronisasi Supabase</p>
+                    </div>
+                </div>
+
+                <div class="fp-glass-modal w-full max-w-[344px] p-5 space-y-4">
+                    <form id="auth-form" class="space-y-3.5">
+                        <div>
+                            <label for="auth-email" class="block text-[11.5px] font-semibold t-secondary mb-1">Email</label>
+                            <input id="auth-email" type="email" required autocomplete="email" autocapitalize="none" placeholder="nama@email.com" class="fp-input">
+                        </div>
+
+                        <div>
+                            <label for="auth-password" class="block text-[11.5px] font-semibold t-secondary mb-1">Password</label>
+                            <input id="auth-password" type="password" required autocomplete="current-password" minlength="6" placeholder="Masukkan password" class="fp-input">
+                        </div>
+
+                        <div id="auth-error-msg" role="alert" class="hidden text-[11.5px] font-semibold rounded-[12px] px-3 py-2 border"></div>
+
+                        <button type="submit" id="btn-auth-submit" class="fp-btn fp-btn-primary w-full py-3">
+                            Masuk
+                        </button>
+
+                        <p class="text-[10.5px] t-muted text-center leading-relaxed">
+                            Akses khusus tim internal. Akun dikelola oleh admin melalui Supabase.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MODALS & BOTTOM SHEETS ==================== -->
+
+        <!-- Modal: Pusat Notifikasi -->
+        <div id="notif-modal" role="dialog" aria-modal="true" aria-labelledby="notif-modal-title" class="hidden fp-modal-backdrop absolute inset-0 z-50 flex items-end sm:items-center justify-center p-4" style="background: var(--fp-scrim);">
+            <div class="fp-glass-modal fp-modal-sheet w-full max-w-[368px] max-h-[78%] flex flex-col overflow-hidden">
+                <div class="px-4 py-3.5 border-b border-soft flex items-center justify-between gap-2">
+                    <div>
+                        <h3 id="notif-modal-title" class="fp-font-display text-[13.5px] t-primary">NOTIFIKASI</h3>
+                        <p class="text-[10.5px] t-muted">Aktivitas Tim Wedding Planner</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="btn-mark-all-read" class="text-[11px] font-bold t-secondary px-2 py-1">Tandai Dibaca</button>
+                        <button type="button" id="btn-close-notif" aria-label="Tutup notifikasi" class="fp-icon-btn" style="width: 30px; height: 30px;">
+                            <svg width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="notif-list" class="p-3 space-y-2 overflow-y-auto no-scrollbar flex-1"></div>
+            </div>
+        </div>
+
+        <!-- Sheet: Edit / Tambah Budget -->
+        <div id="budget-sheet" role="dialog" aria-modal="true" aria-labelledby="budget-sheet-title" class="hidden fp-modal-backdrop absolute inset-0 z-50 flex items-end justify-center p-3" style="background: var(--fp-scrim);">
+            <div class="fp-glass-modal fp-modal-sheet w-full max-w-[390px] max-h-[88%] flex flex-col overflow-hidden">
+                <div class="px-4 py-3 border-b border-soft flex items-center justify-between">
+                    <button type="button" id="close-budget-sheet-btn" class="text-[13px] font-semibold t-muted min-h-[38px] px-1">Batal</button>
+                    <h3 id="budget-sheet-title" class="fp-font-display text-[13px] t-primary">Edit Item Budget</h3>
+                    <button type="button" id="save-budget-sheet-btn" class="text-[13px] font-extrabold t-primary min-h-[38px] px-1">Simpan</button>
+                </div>
+                <form id="budget-sheet-form" class="p-4 space-y-3 overflow-y-auto no-scrollbar">
+                    <input type="hidden" id="edit-budget-id">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="edit-budget-event" class="mb-1 block text-[11px] font-semibold t-secondary">Event</label>
+                            <select id="edit-budget-event" class="fp-input">
+                                <option value="LAM">LAM</option>
+                                <option value="AKAD">AKAD</option>
+                                <option value="RESEPSI">RESEPSI</option>
+                                <option value="HONEYMOON">HONEYMOON</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="edit-budget-category" class="mb-1 block text-[11px] font-semibold t-secondary">Kategori</label>
+                            <input id="edit-budget-category" type="text" required class="fp-input">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="edit-budget-vendor" class="mb-1 block text-[11px] font-semibold t-secondary">Nama Vendor</label>
+                        <input id="edit-budget-vendor" type="text" placeholder="Contoh: Dekorasi Bahagia" class="fp-input">
+                    </div>
+                    <div>
+                        <label for="edit-budget-contact" class="mb-1 block text-[11px] font-semibold t-secondary">Kontak / No. WA</label>
+                        <input id="edit-budget-contact" type="text" placeholder="Contoh: 0812xxxx" class="fp-input">
+                    </div>
+
+                    <div class="rounded-2xl bg-subtle p-3 space-y-3">
+                        <div>
+                            <div class="mb-1 flex items-center justify-between text-[11px]">
+                                <label for="edit-budget-disiapkan" class="font-semibold t-secondary">Yang Disiapkan</label>
+                                <span id="hint-disiapkan" class="font-bold t-primary">Rp 0</span>
+                            </div>
+                            <div class="relative">
+                                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-bold t-muted">Rp</span>
+                                <input id="edit-budget-disiapkan" type="text" inputmode="numeric" data-rupiah="hint-disiapkan" class="fp-input tabular-nums pl-9 text-right font-bold" placeholder="0">
+                            </div>
+                            <div class="mt-1.5 flex flex-wrap gap-1.5" data-quick-target="edit-budget-disiapkan">
+                                <button type="button" data-add="100000" class="fp-chip-btn">+100rb</button>
+                                <button type="button" data-add="500000" class="fp-chip-btn">+500rb</button>
+                                <button type="button" data-add="1000000" class="fp-chip-btn">+1jt</button>
+                                <button type="button" data-add="5000000" class="fp-chip-btn">+5jt</button>
+                                <button type="button" data-set="0" class="fp-chip-btn t-red">0</button>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-soft pt-2.5">
+                            <div class="mb-1 flex items-center justify-between text-[11px]">
+                                <label for="edit-budget-aktual" class="font-semibold t-secondary">Perlu Dikeluarkan (Deal)</label>
+                                <span id="hint-aktual" class="font-bold t-primary">Rp 0</span>
+                            </div>
+                            <div class="relative">
+                                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-bold t-muted">Rp</span>
+                                <input id="edit-budget-aktual" type="text" inputmode="numeric" data-rupiah="hint-aktual" class="fp-input tabular-nums pl-9 text-right font-bold" placeholder="0">
+                            </div>
+                            <div class="mt-1.5 flex flex-wrap gap-1.5" data-quick-target="edit-budget-aktual">
+                                <button type="button" data-add="100000" class="fp-chip-btn">+100rb</button>
+                                <button type="button" data-add="500000" class="fp-chip-btn">+500rb</button>
+                                <button type="button" data-add="1000000" class="fp-chip-btn">+1jt</button>
+                                <button type="button" data-add="5000000" class="fp-chip-btn">+5jt</button>
+                                <button type="button" data-set="0" class="fp-chip-btn t-red">0</button>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-soft pt-2.5">
+                            <div class="mb-1 flex items-center justify-between text-[11px]">
+                                <label for="edit-budget-dibayar" class="font-semibold t-secondary">Yang Sudah Dibayar</label>
+                                <span id="hint-dibayar" class="font-bold t-green">Rp 0</span>
+                            </div>
+                            <div class="relative">
+                                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-bold t-muted">Rp</span>
+                                <input id="edit-budget-dibayar" type="text" inputmode="numeric" data-rupiah="hint-dibayar" class="fp-input tabular-nums pl-9 text-right font-bold t-green" placeholder="0">
+                            </div>
+                            <div class="mt-1.5 flex flex-wrap gap-1.5" data-quick-target="edit-budget-dibayar">
+                                <button type="button" data-add="100000" class="fp-chip-btn">+100rb</button>
+                                <button type="button" data-add="500000" class="fp-chip-btn">+500rb</button>
+                                <button type="button" data-add="1000000" class="fp-chip-btn">+1jt</button>
+                                <button type="button" data-add="5000000" class="fp-chip-btn">+5jt</button>
+                                <button type="button" data-set="0" class="fp-chip-btn t-red">0</button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between border-t border-soft pt-2.5 text-[12.5px]">
+                            <span class="font-semibold t-secondary">Sisa Tanggungan</span>
+                            <span id="sheet-live-tanggungan" class="tabular-nums font-extrabold t-amber">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="delete-budget-sheet-btn" class="fp-btn fp-btn-danger hidden w-full">
+                        Hapus Kategori Ini
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sheet: Edit / Tambah Tugas -->
+        <div id="task-sheet" role="dialog" aria-modal="true" aria-labelledby="task-sheet-title" class="hidden fp-modal-backdrop absolute inset-0 z-50 flex items-end justify-center p-3" style="background: var(--fp-scrim);">
+            <div class="fp-glass-modal fp-modal-sheet w-full max-w-[390px] max-h-[85%] flex flex-col overflow-hidden">
+                <div class="px-4 py-3 border-b border-soft flex items-center justify-between">
+                    <button type="button" id="close-task-sheet-btn" class="text-[13px] font-semibold t-muted min-h-[38px] px-1">Batal</button>
+                    <h3 id="task-sheet-title" class="fp-font-display text-[13px] t-primary">Tambah Tugas</h3>
+                    <button type="button" id="save-task-sheet-btn" class="text-[13px] font-extrabold t-primary min-h-[38px] px-1">Simpan</button>
+                </div>
+                <form id="task-sheet-form" class="p-4 space-y-3 overflow-y-auto no-scrollbar">
+                    <input type="hidden" id="edit-task-id">
+                    <div>
+                        <label for="edit-task-title" class="mb-1 block text-[11px] font-semibold t-secondary">Nama Tugas</label>
+                        <input id="edit-task-title" type="text" required placeholder="Contoh: Fitting baju akad" class="fp-input">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="edit-task-stage" class="mb-1 block text-[11px] font-semibold t-secondary">Tahap</label>
+                            <select id="edit-task-stage" class="fp-input">
+                                <option value="Lamaran">Lamaran</option>
+                                <option value="Akad">Akad</option>
+                                <option value="Resepsi">Resepsi</option>
+                                <option value="Umum">Umum</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="edit-task-date" class="mb-1 block text-[11px] font-semibold t-secondary">Target Tanggal</label>
+                            <input id="edit-task-date" type="date" class="fp-input">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="edit-task-vendor" class="mb-1 block text-[11px] font-semibold t-secondary">Vendor / PIC</label>
+                        <input id="edit-task-vendor" type="text" placeholder="Opsional" class="fp-input">
+                    </div>
+                    <div>
+                        <label for="edit-task-note" class="mb-1 block text-[11px] font-semibold t-secondary">Catatan</label>
+                        <textarea id="edit-task-note" rows="2" placeholder="Detail tambahan" class="fp-input"></textarea>
+                    </div>
+                    <label class="flex min-h-[44px] items-center justify-between border-t border-soft pt-2">
+                        <span class="text-[13.5px] font-semibold t-primary">Sudah Selesai</span>
+                        <input id="edit-task-done" type="checkbox" class="h-5 w-5 accent-emerald-600">
+                    </label>
+                    <button type="button" id="delete-task-sheet-btn" class="fp-btn fp-btn-danger hidden w-full">
+                        Hapus Tugas Ini
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sheet: Edit / Tambah Tamu -->
+        <div id="guest-sheet" role="dialog" aria-modal="true" aria-labelledby="guest-sheet-title" class="hidden fp-modal-backdrop absolute inset-0 z-50 flex items-end justify-center p-3" style="background: var(--fp-scrim);">
+            <div class="fp-glass-modal fp-modal-sheet w-full max-w-[390px] max-h-[85%] flex flex-col overflow-hidden">
+                <div class="px-4 py-3 border-b border-soft flex items-center justify-between">
+                    <button type="button" id="close-guest-sheet-btn" class="text-[13px] font-semibold t-muted min-h-[38px] px-1">Batal</button>
+                    <h3 id="guest-sheet-title" class="fp-font-display text-[13px] t-primary">Tambah Tamu</h3>
+                    <button type="button" id="save-guest-sheet-btn" class="text-[13px] font-extrabold t-primary min-h-[38px] px-1">Simpan</button>
+                </div>
+                <form id="guest-sheet-form" class="p-4 space-y-3 overflow-y-auto no-scrollbar">
+                    <input type="hidden" id="edit-guest-id">
+                    <div>
+                        <label for="edit-guest-name" class="mb-1 block text-[11px] font-semibold t-secondary">Nama Tamu</label>
+                        <input id="edit-guest-name" type="text" required placeholder="Nama lengkap tamu" class="fp-input">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="edit-guest-category" class="mb-1 block text-[11px] font-semibold t-secondary">Kategori</label>
+                            <select id="edit-guest-category" class="fp-input">
+                                <option value="Keluarga Pria">Keluarga Pria</option>
+                                <option value="Keluarga Wanita">Keluarga Wanita</option>
+                                <option value="Teman Pria">Teman Pria</option>
+                                <option value="Teman Wanita">Teman Wanita</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="edit-guest-event" class="mb-1 block text-[11px] font-semibold t-secondary">Acara</label>
+                            <select id="edit-guest-event" class="fp-input">
+                                <option value="RESEPSI">RESEPSI</option>
+                                <option value="AKAD">AKAD</option>
+                                <option value="LAM">LAM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="edit-guest-phone" class="mb-1 block text-[11px] font-semibold t-secondary">No. HP / WhatsApp</label>
+                        <input id="edit-guest-phone" type="tel" placeholder="08..." class="fp-input">
+                    </div>
+                    <div>
+                        <label for="edit-guest-status" class="mb-1 block text-[11px] font-semibold t-secondary">Status Kehadiran (RSVP)</label>
+                        <select id="edit-guest-status" class="fp-input">
+                            <option value="Belum Konfirmasi">Belum Konfirmasi</option>
+                            <option value="Hadir">Hadir</option>
+                            <option value="Ragu-ragu">Ragu-ragu</option>
+                            <option value="Tidak Hadir">Tidak Hadir</option>
+                        </select>
+                    </div>
+                    <label class="flex min-h-[44px] items-center justify-between border-t border-soft pt-2">
+                        <span class="text-[13.5px] font-semibold t-primary">Undangan Sudah Dikirim</span>
+                        <input id="edit-guest-sent" type="checkbox" class="h-5 w-5 accent-emerald-600">
+                    </label>
+                    <button type="button" id="delete-guest-sheet-btn" class="fp-btn fp-btn-danger hidden w-full">
+                        Hapus Tamu Ini
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal: Konfirmasi Reset -->
+        <div id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" class="hidden fp-modal-backdrop absolute inset-0 z-50 flex items-center justify-center p-5" style="background: var(--fp-scrim);">
+            <div class="fp-glass-modal fp-modal-sheet max-w-[324px] w-full p-5 space-y-4 text-center">
+                <div class="space-y-2">
+                    <span class="fp-badge fp-badge-amber">KONFIRMASI</span>
+                    <h3 id="reset-modal-title" class="fp-font-display text-[15px] t-primary">Reset Semua Value ke 0?</h3>
+                    <p class="text-[12px] t-secondary leading-relaxed">
+                        Anggaran, biaya vendor, kontak, daftar tamu, dan progres tugas akan direset ke 0. Nama pasangan, tanggal nikah, 4 Event, dan 17 kategori budget tetap aman.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" id="cancel-reset-btn" class="fp-btn fp-btn-glass">Batal</button>
+                    <button type="button" id="confirm-reset-btn" class="fp-btn fp-btn-danger">Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast-notification" role="status" aria-live="polite" class="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 -translate-y-2 z-[80] opacity-0 transition-all duration-200">
+            <div class="flex items-center gap-2 px-4 py-2 rounded-full text-[11.5px] font-semibold shadow-xl border border-soft whitespace-nowrap" style="background: var(--fp-toast-bg); color: var(--fp-toast-text);">
+                <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span id="toast-text">Tersimpan</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/sync-manager.js"></script>
+    <script src="js/ui-core.js"></script>
+    <script src="js/auth-store.js"></script>
+    <script src="js/render-views.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
