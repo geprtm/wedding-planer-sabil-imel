@@ -1,5 +1,5 @@
 -- ============================================================================
--- WEDDING PLANNER (SABIL & IMEL) - SUPABASE SCHEMA, RLS, REALTIME & SEED
+-- WEDDING PLANNER (BARRA & IMEL) - SUPABASE SCHEMA, RLS, REALTIME & SEED
 -- Sudah diterapkan ke proyek Supabase: Wedding Planner (alsklibhowifvfkblxzg)
 -- ============================================================================
 
@@ -9,7 +9,7 @@ grant usage on schema private to authenticated;
 
 create table if not exists public.wp_workspaces (
     id text primary key,
-    couple_name text not null default 'Sabil dan Imel',
+    couple_name text not null default 'Barra dan Imel',
     wedding_date date not null default '2027-09-12',
     total_budget bigint not null default 0 check (total_budget >= 0),
     owner_id uuid references auth.users(id) on delete set null,

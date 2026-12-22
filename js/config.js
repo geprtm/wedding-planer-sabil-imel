@@ -51,7 +51,7 @@
             '#7C3AED'
         ],
         TAB_META: {
-            home: { title: 'Sabil & Imel', badge: 'Beranda', subtitle: 'Wedding Planner' },
+            home: { title: 'Barra & Imel', badge: 'Beranda', subtitle: 'Wedding Planner' },
             budget: { title: 'Budget', badge: 'Anggaran', subtitle: '4 Event & Kategori' },
             tasks: { title: 'Tugas', badge: 'Checklist', subtitle: 'Progres Persiapan' },
             guests: { title: 'Tamu', badge: 'RSVP', subtitle: 'Daftar Undangan' },

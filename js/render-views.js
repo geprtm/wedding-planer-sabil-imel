@@ -122,7 +122,7 @@
             const dateEl = document.getElementById('dash-date-text');
             const daysEl = document.getElementById('dash-countdown-days');
 
-            if (coupleEl) coupleEl.textContent = state.coupleName || 'Sabil dan Imel';
+            if (coupleEl) coupleEl.textContent = state.coupleName || 'Barra dan Imel';
             if (dateEl) dateEl.textContent = ui.formatDateIndo(state.weddingDate);
 
             const today = new Date();

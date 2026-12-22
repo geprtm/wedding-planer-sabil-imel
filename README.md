@@ -1,4 +1,4 @@
-# Wedding Planner (Sabil & Imel)
+# Wedding Planner (Barra & Imel)
 
 Aplikasi web Wedding Planner bergaya iOS Liquid Glass (Light & Dark mode) dengan autentikasi Email & Password dan sinkronisasi real-time ke Supabase. Dirancang siap di-hosting langsung di GitHub Pages.
 

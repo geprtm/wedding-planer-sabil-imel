@@ -26,7 +26,7 @@
 
     function createInitialState() {
         return {
-            coupleName: 'Sabil dan Imel',
+            coupleName: 'Barra dan Imel',
             weddingDate: '2027-09-12',
             totalBudget: 0,
             eventBudgets: { LAMARAN: 0, AKAD: 0, RESEPSI: 0, HONEYMOON: 0 },
