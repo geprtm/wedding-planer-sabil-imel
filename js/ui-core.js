@@ -225,6 +225,7 @@
     /* ---------------- Tab Switching & Compact Nav on Scroll ---------------- */
     function switchTab(tabId) {
         const meta = global.WPConfig.TAB_META[tabId] || global.WPConfig.TAB_META.home;
+        const navKey = meta.parent || tabId;
         activeTab = tabId;
 
         document.querySelectorAll('.wp-screen').forEach((sec) => {
@@ -232,7 +233,7 @@
         });
 
         document.querySelectorAll('.ios-tab-item').forEach((btn) => {
-            const isActive = btn.dataset.screen === tabId;
+            const isActive = btn.dataset.screen === navKey;
             btn.classList.toggle('active', isActive);
             btn.setAttribute('aria-current', isActive ? 'page' : 'false');
         });
@@ -247,6 +248,15 @@
         if (titleEl) titleEl.textContent = meta.title;
         if (badgeEl) badgeEl.textContent = meta.badge;
         if (subEl) subEl.textContent = meta.subtitle;
+
+        const menuBtn = document.getElementById('btn-open-drawer');
+        const backBtn = document.getElementById('btn-header-back');
+        const showBack = Boolean(meta.parent);
+        if (menuBtn) menuBtn.classList.toggle('hidden', showBack);
+        if (backBtn) {
+            backBtn.classList.toggle('hidden', !showBack);
+            backBtn.dataset.backTarget = meta.parent || 'home';
+        }
 
         const activeScreen = document.getElementById('view-' + tabId);
         if (activeScreen) activeScreen.scrollTop = 0;

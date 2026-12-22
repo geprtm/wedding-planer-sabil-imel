@@ -33,6 +33,23 @@
             .join('');
     }
 
+    function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+    }
+
+    function setBar(id, pct) {
+        const el = document.getElementById(id);
+        if (el) el.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    }
+
+    function statusBadgeClass(status) {
+        if (status === 'Lunas' || status === 'Selesai' || status === 'Siap' || status === 'Hadir') return 'fp-badge-green';
+        if (status === 'DP' || status === 'Deal / Kontrak' || status === 'Proses' || status === 'Packing' || status === 'Sudah Beli' || status === 'Ragu-ragu' || status === 'Pending') return 'fp-badge-amber';
+        if (status === 'Tidak Hadir') return 'fp-badge-red';
+        return 'fp-badge-mono';
+    }
+
     function createRenderer(store, filters) {
         function renderAll() {
             const state = store.getState();
@@ -42,10 +59,15 @@
 
             renderUserAndDrawer(state, summary);
             renderSyncBanner(summary);
-            renderHome(state, summary);
+            renderHome(state);
             renderBudget(state, canWrite);
             renderTasks(state, canWrite);
             renderGuests(state, canWrite);
+            renderPlannerHub(state);
+            renderExpenses(state, canWrite);
+            renderKuaDocs(state, canWrite);
+            renderSeserahan(state, canWrite);
+            renderRundown(state, canWrite);
             renderSettings(state, summary);
             renderNotifications(state);
         }
@@ -63,10 +85,8 @@
                 dAvatar.style.background = color;
                 dAvatar.style.color = '#FFFFFF';
             }
-            const dName = document.getElementById('drawer-user-name');
-            if (dName) dName.textContent = displayName;
-            const dRole = document.getElementById('drawer-user-role');
-            if (dRole) dRole.textContent = weddingRole;
+            setText('drawer-user-name', displayName);
+            setText('drawer-user-role', weddingRole);
 
             const hAvatar = document.getElementById('home-user-avatar');
             if (hAvatar) {
@@ -74,13 +94,11 @@
                 hAvatar.style.background = color;
                 hAvatar.style.color = '#FFFFFF';
             }
-            const hGreeting = document.getElementById('home-user-greeting');
-            if (hGreeting) hGreeting.textContent = 'Halo, ' + displayName;
-            const hRole = document.getElementById('home-user-role');
-            if (hRole) hRole.textContent = weddingRole;
+            setText('home-user-greeting', 'Halo, ' + displayName);
+            setText('home-user-role', weddingRole);
 
-            const drawerBudgetBadge = document.getElementById('drawer-budget-count');
-            if (drawerBudgetBadge) drawerBudgetBadge.textContent = state.budgetRows.length + ' Item';
+            setText('drawer-budget-count', state.budgetRows.length + ' Pos');
+            setText('drawer-expense-count', state.expenses.length + ' Catatan');
 
             const unread = store.getUnreadNotifCount();
             const nBadge = document.getElementById('notif-unread-badge');
@@ -118,29 +136,29 @@
         }
 
         function renderHome(state) {
-            const coupleEl = document.getElementById('dash-couple-name');
-            const dateEl = document.getElementById('dash-date-text');
-            const daysEl = document.getElementById('dash-countdown-days');
+            setText('dash-couple-name', state.coupleName || 'Barra dan Imel');
+            setText('dash-date-text', ui.formatDateIndo(state.weddingDate));
 
-            if (coupleEl) coupleEl.textContent = state.coupleName || 'Barra dan Imel';
-            if (dateEl) dateEl.textContent = ui.formatDateIndo(state.weddingDate);
+            const venueLine = [
+                state.venueLocation ? state.venueLocation : '',
+                state.woName ? 'WO: ' + state.woName : ''
+            ].filter(Boolean).join(' · ');
+            const metaEl = document.getElementById('dash-venue-meta');
+            if (metaEl) {
+                metaEl.textContent = venueLine || (state.targetGuestsLabel || 'Atur lokasi & WO di Setting');
+            }
 
             const today = new Date();
             today.setHours(0, 0, 0, 0);
             const target = new Date(String(state.weddingDate || '2027-09-12').slice(0, 10) + 'T00:00:00');
             const days = isNaN(target.getTime()) ? 0 : Math.max(0, Math.ceil((target - today) / 86400000));
-            if (daysEl) daysEl.textContent = days.toLocaleString('id-ID');
+            setText('dash-countdown-days', days.toLocaleString('id-ID'));
 
             const totalBudget = Number(state.totalBudget) || 0;
             const totalAktual = state.budgetRows.reduce((s, r) => s + (Number(r.aktual) || 0), 0);
             const totalDibayar = state.budgetRows.reduce((s, r) => s + (Number(r.dibayar) || 0), 0);
             const totalDebt = Math.max(0, totalAktual - totalDibayar);
             const remaining = totalBudget - totalAktual;
-
-            const setText = (id, val) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = val;
-            };
 
             setText('dash-total-budget', ui.formatRp(totalBudget, true));
             setText('dash-total-actual', ui.formatRp(totalAktual, true));
@@ -150,23 +168,43 @@
             const remEl = document.getElementById('dash-total-remaining');
             if (remEl) {
                 remEl.textContent = ui.formatRp(remaining, true);
-                remEl.className = 'tabular-nums text-[15px] font-extrabold mt-0.5 ' + (remaining < 0 ? 't-red' : 't-green');
+                remEl.className = 'tabular-nums text-[14.5px] font-extrabold shrink-0 ' + (remaining < 0 ? 't-red' : 't-green');
             }
 
+            // Progress bars from Excel Dashboard
             const tTotal = state.tasks.length;
             const tDone = state.tasks.filter((t) => t.done).length;
             const tPct = tTotal ? Math.round((tDone / tTotal) * 100) : 0;
+
+            const kTotal = state.kuaDocs.length;
+            const kDone = state.kuaDocs.filter((k) => k.done).length;
+            const kPct = kTotal ? Math.round((kDone / kTotal) * 100) : 0;
+
+            const sTotal = state.seserahan.length;
+            const sDone = state.seserahan.filter((s) => s.done).length;
+            const sPct = sTotal ? Math.round((sDone / sTotal) * 100) : 0;
+
+            const vTotal = state.budgetRows.length;
+            const vDone = state.budgetRows.filter((b) => ['DP', 'Deal / Kontrak', 'Lunas'].includes(b.vendor_status) || Number(b.aktual) > 0 || Number(b.dibayar) > 0).length;
+            const vPct = vTotal ? Math.round((vDone / vTotal) * 100) : 0;
 
             const gTotal = state.guests.length;
             const gHadir = state.guests.filter((g) => g.status === 'Hadir').length;
             const gUnsent = state.guests.filter((g) => !g.sent).length;
 
-            setText('home-stat-budget-sub', state.budgetRows.length + ' kategori · Dibayar ' + ui.formatRp(totalDibayar, true));
-            setText('home-stat-tasks-sub', tDone + ' / ' + tTotal + ' selesai (' + tPct + '%)');
-            setText('home-stat-guests-sub', gTotal + ' diundang · ' + gHadir + ' hadir · ' + gUnsent + ' belum kirim');
+            setText('home-stat-tasks-sub', tDone + ' / ' + tTotal + ' tugas (' + tPct + '%)');
+            setBar('home-task-bar', tPct);
 
-            const bar = document.getElementById('home-task-bar');
-            if (bar) bar.style.width = tPct + '%';
+            setText('home-stat-kua-sub', kDone + ' / ' + kTotal + ' syarat (' + kPct + '%)');
+            setBar('home-kua-bar', kPct);
+
+            setText('home-stat-seserahan-sub', sDone + ' / ' + sTotal + ' item (' + sPct + '%)');
+            setBar('home-seserahan-bar', sPct);
+
+            setText('home-stat-vendor-sub', vDone + ' / ' + vTotal + ' deal/DP (' + vPct + '%)');
+            setBar('home-vendor-bar', vPct);
+
+            setText('home-stat-guests-sub', gTotal + ' diundang · ' + gHadir + ' hadir · ' + gUnsent + ' belum kirim');
 
             renderBudgetDonut(state, { totalBudget, totalAktual, totalDibayar, totalDebt, remaining });
         }
@@ -193,7 +231,7 @@
                 statusSegments.push({ label: 'Sisa Anggaran', value: sisaAnggaran, color: '#71717A' });
             }
 
-            // Compact Donut in Tab Budget (always payment status)
+            // Compact Donut in Tab Budget
             const bSegs = document.getElementById('budget-donut-segments');
             const bPct = document.getElementById('budget-donut-pct');
             const bPills = document.getElementById('budget-donut-pills');
@@ -260,7 +298,6 @@
                 return;
             }
 
-            // Default Mode: Status Dana
             if (subEl) {
                 subEl.textContent = isOverBudget
                     ? 'Total deal melebihi anggaran'
@@ -301,10 +338,7 @@
                     totInput.value = ui.formatDot(state.totalBudget);
                 }
             }
-            const sumActual = document.getElementById('budget-summary-actual');
-            if (sumActual) {
-                sumActual.textContent = 'Deal: ' + ui.formatRp(totalAktualAll, true) + ' · Dibayar: ' + ui.formatRp(totalPaidAll, true);
-            }
+            setText('budget-summary-actual', 'Deal: ' + ui.formatRp(totalAktualAll, true) + ' · Dibayar: ' + ui.formatRp(totalPaidAll, true));
 
             const addBtn = document.getElementById('add-budget-btn');
             if (addBtn) addBtn.classList.toggle('hidden', !canWrite);
@@ -337,48 +371,76 @@
                 });
             }
 
-            const filtered = filters.budget === 'ALL'
-                ? state.budgetRows
-                : state.budgetRows.filter((r) => r.event === filters.budget);
+            const q = (filters.budgetSearch || '').trim().toLowerCase();
+            const filtered = state.budgetRows.filter((r) => {
+                const matchEv = filters.budget === 'ALL' || r.event === filters.budget;
+                const matchQ = !q ||
+                    String(r.category || '').toLowerCase().includes(q) ||
+                    String(r.vendor || '').toLowerCase().includes(q) ||
+                    String(r.package_name || '').toLowerCase().includes(q);
+                return matchEv && matchQ;
+            });
 
             const list = document.getElementById('budget-cards-list');
             if (!list) return;
 
+            const evLabel = filters.budget === 'ALL' ? '' : ' ' + ui.esc(filters.budget);
+
             if (!filtered.length) {
-                const evLabel = filters.budget === 'ALL' ? '' : ' ' + ui.esc(filters.budget);
                 list.innerHTML =
                     '<div class="fp-glass-card p-6 text-center space-y-3">' +
-                    '<p class="text-[13px] t-muted">Belum ada item budget untuk' + (evLabel || ' event ini') + '.</p>' +
-                    (canWrite ? '<button type="button" data-quick-add-budget="1" class="fp-btn fp-btn-primary">+ Tambah Item' + evLabel + '</button>' : '') +
+                    '<p class="text-[13px] t-muted">Belum ada item budget untuk' + (evLabel || ' filter ini') + '.</p>' +
+                    (canWrite ? '<button type="button" data-quick-add-budget="1" class="fp-btn fp-btn-primary">+ Tambah Kategori' + evLabel + '</button>' : '') +
                     '</div>';
                 return;
             }
 
-            list.innerHTML = filtered.map((row) => {
+            const quickAddBar = canWrite
+                ? '<button type="button" data-quick-add-budget="1" class="fp-btn fp-btn-glass w-full justify-center">+ Tambah Kategori' + evLabel + '</button>'
+                : '';
+
+            list.innerHTML = quickAddBar + filtered.map((row) => {
                 const disiapkan = Number(row.disiapkan) || 0;
                 const aktual = Number(row.aktual) || 0;
                 const dibayar = Number(row.dibayar) || 0;
                 const tanggungan = Math.max(0, aktual - dibayar);
                 const diff = dibayar - aktual;
 
-                let badgeText = 'BELUM DIISI';
-                let badgeClass = 'fp-badge-mono';
+                let payLabel = 'BELUM DIISI';
+                let payClass = 'fp-badge-mono';
                 if (aktual > 0 || dibayar > 0) {
-                    if (diff < 0) { badgeText = 'KURANG'; badgeClass = 'fp-badge-red'; }
-                    else if (diff > 0) { badgeText = 'KELEBIHAN'; badgeClass = 'fp-badge-amber'; }
-                    else { badgeText = 'LUNAS'; badgeClass = 'fp-badge-green'; }
+                    if (diff < 0) { payLabel = 'KURANG'; payClass = 'fp-badge-red'; }
+                    else if (diff > 0) { payLabel = 'KELEBIHAN'; payClass = 'fp-badge-amber'; }
+                    else { payLabel = 'LUNAS'; payClass = 'fp-badge-green'; }
                 }
+
+                const vStatus = row.vendor_status || 'Belum Cari';
+                const vBadge = (vStatus && vStatus !== 'Belum Cari')
+                    ? '<span class="fp-badge ' + statusBadgeClass(vStatus) + '">' + ui.esc(vStatus) + '</span>'
+                    : '';
+
+                const vendorMeta = [
+                    row.vendor ? row.vendor : '',
+                    row.package_name ? row.package_name : ''
+                ].filter(Boolean).join(' · ');
+
+                const extraInfo = [
+                    row.tm_schedule ? 'TM: ' + row.tm_schedule : '',
+                    row.contact ? row.contact : ''
+                ].filter(Boolean).join(' · ');
 
                 return (
                     '<button type="button" data-open-budget="' + ui.esc(row.id) + '" class="fp-glass-card fp-glass-card-interactive w-full p-3.5 text-left">' +
                     '<div class="flex items-start justify-between gap-2">' +
-                    '<div class="min-w-0">' +
+                    '<div class="min-w-0 flex-1">' +
                     '<div class="flex items-center gap-1.5 flex-wrap">' +
                     '<span class="fp-badge fp-badge-mono">' + ui.esc(row.event) + '</span>' +
-                    '<span class="fp-badge ' + badgeClass + '">' + badgeText + '</span>' +
+                    '<span class="fp-badge ' + payClass + '">' + payLabel + '</span>' +
+                    vBadge +
                     '</div>' +
                     '<h3 class="mt-1.5 truncate text-[15px] font-bold uppercase tracking-wide t-primary">' + ui.esc(String(row.category || '').toUpperCase()) + '</h3>' +
-                    '<p class="truncate text-[11.5px] t-muted">' + (row.vendor ? ui.esc(row.vendor) : 'Ketuk untuk isi vendor dan nominal') + '</p>' +
+                    '<p class="truncate text-[12px] font-medium t-secondary">' + (vendorMeta ? ui.esc(vendorMeta) : 'Ketuk untuk isi data vendor & nominal') + '</p>' +
+                    (extraInfo ? '<p class="truncate text-[11px] t-muted mt-0.5">' + ui.esc(extraInfo) + '</p>' : '') +
                     '</div>' +
                     '<svg class="mt-1 h-4 w-4 shrink-0 t-muted" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">' +
                     '<path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>' +
@@ -403,12 +465,9 @@
             const done = state.tasks.filter((t) => t.done).length;
             const pct = total ? Math.round((done / total) * 100) : 0;
 
-            const progTxt = document.getElementById('task-progress-text');
-            const progPct = document.getElementById('task-progress-pct');
-            const progBar = document.getElementById('task-progress-bar');
-            if (progTxt) progTxt.textContent = done + ' dari ' + total + ' tugas selesai';
-            if (progPct) progPct.textContent = pct + '%';
-            if (progBar) progBar.style.width = pct + '%';
+            setText('task-progress-text', done + ' dari ' + total + ' tugas selesai');
+            setText('task-progress-pct', pct + '%');
+            setBar('task-progress-bar', pct);
 
             const addBtn = document.getElementById('add-task-btn');
             if (addBtn) addBtn.classList.toggle('hidden', !canWrite);
@@ -427,33 +486,34 @@
                 return;
             }
 
-            list.innerHTML = filtered.map((t) => (
-                '<div class="fp-glass-card flex items-start gap-3 p-3.5">' +
-                '<input type="checkbox" aria-label="Tandai selesai: ' + ui.esc(t.title) + '" data-toggle-task="' + ui.esc(t.id) + '" ' +
-                (t.done ? 'checked ' : '') + (canWrite ? '' : 'disabled ') +
-                'class="mt-1 h-5 w-5 shrink-0 rounded accent-emerald-600">' +
-                '<button type="button" data-open-task="' + ui.esc(t.id) + '" class="min-w-0 flex-1 text-left">' +
-                '<div class="flex items-center gap-1.5 flex-wrap">' +
-                '<span class="fp-badge fp-badge-mono">' + ui.esc(t.stage || 'Umum') + '</span>' +
-                (t.target_date ? '<span class="text-[10.5px] font-semibold t-muted">' + ui.esc(ui.formatDateIndo(t.target_date)) + '</span>' : '') +
-                '</div>' +
-                '<p class="mt-1 text-[14px] ' + (t.done ? 't-muted line-through' : 'font-bold t-primary') + '">' + ui.esc(t.title) + '</p>' +
-                (t.vendor || t.note ? '<p class="mt-0.5 truncate text-[11.5px] t-muted">' + ui.esc(t.vendor) + (t.vendor && t.note ? ' · ' : '') + ui.esc(t.note) + '</p>' : '') +
-                (t.updated_by_name ? '<p class="mt-1 text-[10px] t-muted">Diubah: ' + ui.esc(t.updated_by_name) + '</p>' : '') +
-                '</button>' +
-                '</div>'
-            )).join('');
+            list.innerHTML = filtered.map((t) => {
+                const st = t.status || (t.done ? 'Selesai' : 'Belum Mulai');
+                return (
+                    '<div class="fp-glass-card flex items-start gap-3 p-3.5">' +
+                    '<input type="checkbox" aria-label="Tandai selesai: ' + ui.esc(t.title) + '" data-toggle-task="' + ui.esc(t.id) + '" ' +
+                    (t.done ? 'checked ' : '') + (canWrite ? '' : 'disabled ') +
+                    'class="mt-1 h-5 w-5 shrink-0 rounded accent-emerald-600">' +
+                    '<button type="button" data-open-task="' + ui.esc(t.id) + '" class="min-w-0 flex-1 text-left">' +
+                    '<div class="flex items-center gap-1.5 flex-wrap">' +
+                    '<span class="fp-badge fp-badge-mono">' + ui.esc(t.stage || 'Umum') + '</span>' +
+                    '<span class="fp-badge ' + statusBadgeClass(st) + '">' + ui.esc(st) + '</span>' +
+                    (t.target_date ? '<span class="text-[10.5px] font-semibold t-muted">' + ui.esc(ui.formatDateIndo(t.target_date)) + '</span>' : '') +
+                    '</div>' +
+                    '<p class="mt-1.5 text-[14px] ' + (t.done ? 't-muted line-through' : 'font-bold t-primary') + '">' + ui.esc(t.title) + '</p>' +
+                    (t.vendor || t.note ? '<p class="mt-0.5 text-[11.5px] t-muted leading-snug">' + ui.esc(t.vendor) + (t.vendor && t.note ? ' · ' : '') + ui.esc(t.note) + '</p>' : '') +
+                    (t.updated_by_name ? '<p class="mt-1 text-[10px] t-muted">Diubah: ' + ui.esc(t.updated_by_name) + '</p>' : '') +
+                    '</button>' +
+                    '</div>'
+                );
+            }).join('');
         }
 
         function renderGuests(state, canWrite) {
-            const setNum = (id, n) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = String(n);
-            };
-            setNum('guest-stat-total', state.guests.length);
-            setNum('guest-stat-hadir', state.guests.filter((g) => g.status === 'Hadir').length);
-            setNum('guest-stat-ragu', state.guests.filter((g) => g.status === 'Ragu-ragu').length);
-            setNum('guest-stat-unsent', state.guests.filter((g) => !g.sent).length);
+            setText('guest-target-banner', state.targetGuestsLabel || '350 Undangan');
+            setText('guest-stat-total', String(state.guests.length));
+            setText('guest-stat-hadir', String(state.guests.filter((g) => g.status === 'Hadir').length));
+            setText('guest-stat-ragu', String(state.guests.filter((g) => g.status === 'Ragu-ragu').length));
+            setText('guest-stat-unsent', String(state.guests.filter((g) => !g.sent).length));
 
             const addBtn = document.getElementById('add-guest-btn');
             if (addBtn) addBtn.classList.toggle('hidden', !canWrite);
@@ -476,13 +536,7 @@
             }
 
             list.innerHTML = filtered.map((g) => {
-                let stClass = 'fp-badge-mono';
-                if (g.status === 'Hadir') stClass = 'fp-badge-green';
-                else if (g.status === 'Ragu-ragu') stClass = 'fp-badge-amber';
-                else if (g.status === 'Tidak Hadir') stClass = 'fp-badge-red';
-
                 const wa = ui.normalizeWaPhone(g.phone);
-
                 return (
                     '<div class="fp-glass-card p-3.5 flex items-center justify-between gap-2.5">' +
                     '<button type="button" data-open-guest="' + ui.esc(g.id) + '" class="min-w-0 flex-1 text-left">' +
@@ -494,7 +548,7 @@
                     (g.updated_by_name ? '<p class="mt-1 text-[10px] t-muted">Diubah: ' + ui.esc(g.updated_by_name) + '</p>' : '') +
                     '</button>' +
                     '<div class="flex flex-col items-end gap-1.5 shrink-0">' +
-                    '<span class="fp-badge ' + stClass + '">' + ui.esc(g.status) + '</span>' +
+                    '<span class="fp-badge ' + statusBadgeClass(g.status) + '">' + ui.esc(g.status) + '</span>' +
                     (wa ? '<a href="https://wa.me/' + ui.esc(wa) + '" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold t-green underline">Chat WA</a>' : '') +
                     '</div>' +
                     '</div>'
@@ -502,35 +556,235 @@
             }).join('');
         }
 
+        function renderPlannerHub(state) {
+            const expTotal = state.expenses.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+            setText('hub-exp-sub', state.expenses.length + ' transaksi · ' + ui.formatRp(expTotal, true));
+
+            const kTotal = state.kuaDocs.length;
+            const kDone = state.kuaDocs.filter((k) => k.done).length;
+            setText('hub-kua-sub', kDone + ' / ' + kTotal + ' dokumen selesai');
+            setBar('hub-kua-bar', kTotal ? Math.round((kDone / kTotal) * 100) : 0);
+
+            const sTotal = state.seserahan.length;
+            const sDone = state.seserahan.filter((s) => s.done).length;
+            const sActual = state.seserahan.reduce((sum, s) => sum + (Number(s.actual_price) || 0), 0);
+            setText('hub-seserahan-sub', sDone + ' / ' + sTotal + ' siap · ' + ui.formatRp(sActual, true));
+            setBar('hub-seserahan-bar', sTotal ? Math.round((sDone / sTotal) * 100) : 0);
+
+            setText('hub-rundown-sub', state.rundown.length + ' sesi acara terjadwal');
+
+            setText('hub-couple-cpp', (state.cppName || '-') + (state.cppPhone ? ' · ' + state.cppPhone : ''));
+            setText('hub-couple-cpw', (state.cpwName || '-') + (state.cpwPhone ? ' · ' + state.cpwPhone : ''));
+            setText('hub-couple-venue', state.venueLocation || 'Belum ditentukan');
+            setText('hub-couple-wo', state.woName || 'Belum ditentukan');
+        }
+
+        function renderExpenses(state, canWrite) {
+            const totalAll = state.expenses.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+            const totalBudgetPaid = state.budgetRows.reduce((s, r) => s + (Number(r.dibayar) || 0), 0);
+            setText('expense-total-amount', ui.formatRp(totalAll, true));
+            setText('expense-total-count', state.expenses.length + ' transaksi · Total Dibayar Budget: ' + ui.formatRp(totalBudgetPaid, true));
+
+            const addBtn = document.getElementById('add-expense-btn');
+            if (addBtn) addBtn.classList.toggle('hidden', !canWrite);
+
+            const filtered = state.expenses.filter((x) => {
+                if (filters.expense === 'ALL') return true;
+                return x.payment_type === filters.expense || x.event === filters.expense;
+            });
+
+            const list = document.getElementById('expenses-list');
+            if (!list) return;
+
+            if (!filtered.length) {
+                list.innerHTML = '<div class="fp-glass-card p-6 text-center text-[13px] t-muted">Belum ada catatan pengeluaran. Ketuk + Catat untuk menambahkan DP atau pembayaran.</div>';
+                return;
+            }
+
+            list.innerHTML = filtered.map((x) => (
+                '<button type="button" data-open-expense="' + ui.esc(x.id) + '" class="fp-glass-card fp-glass-card-interactive w-full p-3.5 text-left">' +
+                '<div class="flex items-start justify-between gap-2.5">' +
+                '<div class="min-w-0 flex-1">' +
+                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                '<span class="fp-badge fp-badge-mono">' + ui.esc(x.event || 'RESEPSI') + '</span>' +
+                '<span class="fp-badge ' + statusBadgeClass(x.status) + '">' + ui.esc(x.payment_type || 'DP') + '</span>' +
+                (x.synced_to_budget ? '<span class="fp-badge fp-badge-green">Masuk Budget</span>' : '') +
+                '</div>' +
+                '<p class="mt-1.5 text-[14px] font-bold t-primary truncate">' + ui.esc(x.item_name) + '</p>' +
+                '<p class="text-[11.5px] t-muted truncate">' + ui.esc(x.category || 'LAINNYA') + (x.vendor_name ? ' · ' + ui.esc(x.vendor_name) : '') + '</p>' +
+                '<p class="text-[10.5px] t-muted mt-0.5">' + ui.esc(ui.formatDateIndo(x.tx_date)) + ' · ' + ui.esc(x.payment_method || 'Transfer Bank') + '</p>' +
+                '</div>' +
+                '<div class="text-right shrink-0">' +
+                '<p class="tabular-nums text-[14px] font-extrabold t-green">' + ui.formatRp(x.amount, true) + '</p>' +
+                '<p class="text-[10px] font-semibold t-muted mt-0.5">' + ui.esc(x.status || 'Lunas') + '</p>' +
+                '</div>' +
+                '</div>' +
+                '</button>'
+            )).join('');
+        }
+
+        function renderKuaDocs(state, canWrite) {
+            const total = state.kuaDocs.length;
+            const done = state.kuaDocs.filter((d) => d.done).length;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+
+            setText('kua-progress-text', done + ' dari ' + total + ' dokumen selesai');
+            setText('kua-progress-pct', pct + '%');
+            setBar('kua-progress-bar', pct);
+
+            const addBtn = document.getElementById('add-kua-btn');
+            if (addBtn) addBtn.classList.toggle('hidden', !canWrite);
+
+            const filtered = state.kuaDocs.filter((d) => {
+                if (filters.kua === 'OPEN') return !d.done;
+                if (filters.kua === 'DONE') return d.done;
+                return true;
+            });
+
+            const list = document.getElementById('kua-list');
+            if (!list) return;
+
+            if (!filtered.length) {
+                list.innerHTML = '<div class="fp-glass-card p-6 text-center text-[13px] t-muted">Tidak ada dokumen pada filter ini.</div>';
+                return;
+            }
+
+            list.innerHTML = filtered.map((d) => {
+                const st = d.status || (d.done ? 'Selesai' : 'Belum Diurus');
+                return (
+                    '<div class="fp-glass-card flex items-start gap-3 p-3.5">' +
+                    '<input type="checkbox" aria-label="Tandai selesai: ' + ui.esc(d.doc_name) + '" data-toggle-kua="' + ui.esc(d.id) + '" ' +
+                    (d.done ? 'checked ' : '') + (canWrite ? '' : 'disabled ') +
+                    'class="mt-1 h-5 w-5 shrink-0 rounded accent-emerald-600">' +
+                    '<button type="button" data-open-kua="' + ui.esc(d.id) + '" class="min-w-0 flex-1 text-left">' +
+                    '<div class="flex items-center gap-1.5 flex-wrap">' +
+                    '<span class="fp-badge fp-badge-mono">' + ui.esc(d.party || 'Berdua') + '</span>' +
+                    '<span class="fp-badge ' + statusBadgeClass(st) + '">' + ui.esc(st) + '</span>' +
+                    '</div>' +
+                    '<p class="mt-1.5 text-[14px] ' + (d.done ? 't-muted line-through' : 'font-bold t-primary') + '">' + ui.esc(d.doc_name) + '</p>' +
+                    (d.institution ? '<p class="mt-0.5 text-[11.5px] font-medium t-secondary">' + ui.esc(d.institution) + '</p>' : '') +
+                    (d.requirement_note ? '<p class="mt-0.5 text-[11px] t-muted leading-snug">' + ui.esc(d.requirement_note) + '</p>' : '') +
+                    '</button>' +
+                    '</div>'
+                );
+            }).join('');
+        }
+
+        function renderSeserahan(state, canWrite) {
+            const total = state.seserahan.length;
+            const done = state.seserahan.filter((s) => s.done).length;
+            const estTotal = state.seserahan.reduce((sum, s) => sum + (Number(s.est_price) || 0), 0);
+            const actTotal = state.seserahan.reduce((sum, s) => sum + (Number(s.actual_price) || 0), 0);
+
+            setText('seserahan-stat-count', done + ' / ' + total + ' Siap');
+            setText('seserahan-stat-est', ui.formatRp(estTotal, true));
+            setText('seserahan-stat-actual', ui.formatRp(actTotal, true));
+
+            const addBtn = document.getElementById('add-seserahan-btn');
+            if (addBtn) addBtn.classList.toggle('hidden', !canWrite);
+
+            const filtered = state.seserahan.filter((s) => {
+                if (filters.seserahan === 'OPEN') return !s.done;
+                if (filters.seserahan === 'DONE') return s.done;
+                return true;
+            });
+
+            const list = document.getElementById('seserahan-list');
+            if (!list) return;
+
+            if (!filtered.length) {
+                list.innerHTML = '<div class="fp-glass-card p-6 text-center text-[13px] t-muted">Tidak ada item seserahan pada filter ini.</div>';
+                return;
+            }
+
+            list.innerHTML = filtered.map((s) => (
+                '<div class="fp-glass-card flex items-start gap-3 p-3.5">' +
+                '<input type="checkbox" aria-label="Tandai siap: ' + ui.esc(s.item_name || s.category) + '" data-toggle-seserahan="' + ui.esc(s.id) + '" ' +
+                (s.done ? 'checked ' : '') + (canWrite ? '' : 'disabled ') +
+                'class="mt-1 h-5 w-5 shrink-0 rounded accent-emerald-600">' +
+                '<button type="button" data-open-seserahan="' + ui.esc(s.id) + '" class="min-w-0 flex-1 text-left">' +
+                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                '<span class="fp-badge fp-badge-mono">' + ui.esc(String(s.category || '').toUpperCase()) + '</span>' +
+                '<span class="fp-badge ' + statusBadgeClass(s.status) + '">' + ui.esc(s.status || 'Belum Beli') + '</span>' +
+                '<span class="text-[10.5px] font-semibold t-muted">' + ui.esc(s.buyer || 'CPP') + '</span>' +
+                '</div>' +
+                '<p class="mt-1.5 text-[14px] ' + (s.done ? 't-muted line-through' : 'font-bold t-primary') + '">' + ui.esc(s.item_name || s.category) + '</p>' +
+                '<div class="mt-1.5 flex items-center justify-between gap-2 text-[11px]">' +
+                '<span class="t-muted">Est: <strong class="tabular-nums t-secondary">' + ui.formatRp(s.est_price, true) + '</strong></span>' +
+                '<span class="t-muted">Aktual: <strong class="tabular-nums t-green">' + ui.formatRp(s.actual_price, true) + '</strong></span>' +
+                '</div>' +
+                (s.note ? '<p class="mt-1 text-[11px] t-muted">' + ui.esc(s.note) + '</p>' : '') +
+                '</button>' +
+                '</div>'
+            )).join('');
+        }
+
+        function renderRundown(state, canWrite) {
+            setText('rundown-date-label', ui.formatDateIndo(state.weddingDate));
+            setText('rundown-venue-label', [state.venueLocation, state.woName ? 'WO: ' + state.woName : ''].filter(Boolean).join(' · ') || 'Atur gedung & WO di Setting');
+
+            const addBtn = document.getElementById('add-rundown-btn');
+            if (addBtn) addBtn.classList.toggle('hidden', !canWrite);
+
+            const list = document.getElementById('rundown-list');
+            if (!list) return;
+
+            if (!state.rundown.length) {
+                list.innerHTML = '<div class="fp-glass-card p-6 text-center text-[13px] t-muted">Belum ada sesi rundown. Ketuk + Sesi untuk menambah jadwal.</div>';
+                return;
+            }
+
+            list.innerHTML = state.rundown.map((r) => (
+                '<button type="button" data-open-rundown="' + ui.esc(r.id) + '" class="fp-glass-card fp-glass-card-interactive w-full p-3.5 text-left flex gap-3">' +
+                '<div class="w-[62px] shrink-0 text-center rounded-xl bg-subtle py-2 px-1 flex flex-col justify-center">' +
+                '<span class="tabular-nums text-[12px] font-extrabold t-primary leading-tight">' + ui.esc(r.start_time || '--:--') + '</span>' +
+                '<span class="text-[9.5px] t-muted leading-none my-0.5">s/d</span>' +
+                '<span class="tabular-nums text-[11px] font-semibold t-secondary leading-tight">' + ui.esc(r.end_time || '--:--') + '</span>' +
+                '</div>' +
+                '<div class="min-w-0 flex-1">' +
+                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                (r.duration_label ? '<span class="fp-badge fp-badge-mono">' + ui.esc(r.duration_label) + '</span>' : '') +
+                (r.location ? '<span class="text-[10.5px] font-semibold t-muted truncate">' + ui.esc(r.location) + '</span>' : '') +
+                '</div>' +
+                '<p class="mt-1 text-[13.5px] font-bold t-primary leading-snug">' + ui.esc(r.activity) + '</p>' +
+                (r.pic || r.vendors ? '<p class="mt-0.5 text-[11px] font-medium t-secondary">' + ui.esc([r.pic ? 'PIC: ' + r.pic : '', r.vendors].filter(Boolean).join(' · ')) + '</p>' : '') +
+                (r.notes ? '<p class="mt-0.5 text-[11px] t-muted leading-snug">' + ui.esc(r.notes) + '</p>' : '') +
+                '</div>' +
+                '</button>'
+            )).join('');
+        }
+
         function renderSettings(state, summary) {
             const canWrite = summary.membership && ['owner', 'admin', 'member'].includes(summary.membership.role);
-            const canManage = summary.membership && ['owner', 'admin'].includes(summary.membership.role);
+            const setVal = (id, val) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.disabled = !canWrite;
+                if (document.activeElement !== el) el.value = val;
+            };
 
-            const coupleInput = document.getElementById('setting-couple-name');
-            const dateInput = document.getElementById('setting-wedding-date');
-            if (coupleInput) {
-                coupleInput.disabled = !canWrite;
-                if (document.activeElement !== coupleInput) coupleInput.value = state.coupleName || '';
-            }
-            if (dateInput) {
-                dateInput.disabled = !canWrite;
-                if (document.activeElement !== dateInput) dateInput.value = String(state.weddingDate || '').slice(0, 10);
-            }
+            setVal('setting-couple-name', state.coupleName || '');
+            setVal('setting-wedding-date', String(state.weddingDate || '').slice(0, 10));
+            setVal('setting-cpp-name', state.cppName || '');
+            setVal('setting-cpp-phone', state.cppPhone || '');
+            setVal('setting-cpw-name', state.cpwName || '');
+            setVal('setting-cpw-phone', state.cpwPhone || '');
+            setVal('setting-venue', state.venueLocation || '');
+            setVal('setting-wo', state.woName || '');
+            setVal('setting-target-guests', state.targetGuestsLabel || '');
 
             const profileName = document.getElementById('setting-profile-name');
             const profileRole = document.getElementById('setting-profile-wrole');
             if (summary.membership) {
                 if (profileName && document.activeElement !== profileName) profileName.value = summary.membership.display_name || '';
                 if (profileRole && document.activeElement !== profileRole) {
-                    const roleVal = summary.membership.wedding_role === 'Mempelai Wanita' ? 'Mempelai Wanita' : 'Mempelai Pria';
-                    profileRole.value = roleVal;
+                    profileRole.value = summary.membership.wedding_role === 'Mempelai Wanita' ? 'Mempelai Wanita' : 'Mempelai Pria';
                 }
             }
 
             const membersList = document.getElementById('team-members-list');
-            const membersCount = document.getElementById('team-members-count');
             const members = (summary.members || []).filter((m) => m.status === 'active');
-            if (membersCount) membersCount.textContent = members.length + ' / 2';
+            setText('team-members-count', members.length + ' / 2');
 
             if (membersList) {
                 if (!members.length) {

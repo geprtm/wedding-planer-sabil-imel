@@ -55,6 +55,11 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h12"/>
                         </svg>
                     </button>
+                    <button type="button" id="btn-header-back" aria-label="Kembali" class="hidden fp-icon-btn shrink-0">
+                        <svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
                             <h1 id="main-header-title" class="fp-font-display text-[16px] t-primary leading-tight truncate">Barra &amp; Imel</h1>
@@ -114,6 +119,7 @@
                         <div class="min-w-0">
                             <h2 id="dash-couple-name" class="fp-font-display fp-text-gradient text-[22px] leading-snug truncate">Barra dan Imel</h2>
                             <p id="dash-date-text" class="text-[13px] font-medium t-muted mt-0.5">12 September 2027</p>
+                            <p id="dash-venue-meta" class="text-[11px] font-medium t-secondary mt-0.5 truncate">350 Undangan (1.200 Pax)</p>
                         </div>
                         <div class="flex h-[68px] w-[72px] shrink-0 flex-col items-center justify-center rounded-2xl" style="background: var(--fp-ink); color: var(--fp-ink-on);">
                             <span id="dash-countdown-days" class="tabular-nums text-[22px] font-extrabold leading-none">0</span>
@@ -194,34 +200,58 @@
                     </div>
                 </div>
 
-                <!-- Ringkasan Modul & Akses Cepat -->
+                <!-- Progres Persiapan (Dashboard Planner) -->
                 <div class="space-y-2.5">
-                    <h2 class="px-1 fp-font-pixel text-[9.5px] t-muted">MODUL PERENCANAAN</h2>
+                    <div class="flex items-center justify-between px-1">
+                        <h2 class="fp-font-pixel text-[10.5px] t-muted">Progres Persiapan</h2>
+                        <button type="button" data-goto="planner" class="text-[12px] font-semibold t-primary underline">Buka Planner</button>
+                    </div>
 
-                    <button type="button" data-goto="budget" class="fp-glass-card fp-glass-card-interactive w-full p-3.5 text-left flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <p class="text-[14px] font-bold t-primary">Budget Tracker</p>
-                            <p id="home-stat-budget-sub" class="tabular-nums text-[11.5px] t-muted mt-0.5">17 kategori · Dibayar Rp 0</p>
-                        </div>
-                        <span class="fp-badge fp-badge-mono shrink-0">BUKA</span>
-                    </button>
-
-                    <button type="button" data-goto="tasks" class="fp-glass-card fp-glass-card-interactive w-full p-3.5 text-left space-y-2">
-                        <div class="flex items-center justify-between gap-3">
-                            <div class="min-w-0">
-                                <p class="text-[14px] font-bold t-primary">Checklist Tugas</p>
-                                <p id="home-stat-tasks-sub" class="tabular-nums text-[11.5px] t-muted mt-0.5">0 / 0 selesai (0%)</p>
+                    <div class="fp-glass-card p-3.5 space-y-3">
+                        <button type="button" data-goto="tasks" class="w-full text-left space-y-1.5">
+                            <div class="flex items-center justify-between gap-2 text-[12px]">
+                                <span class="font-bold t-primary">Tugas &amp; Timeline</span>
+                                <span id="home-stat-tasks-sub" class="tabular-nums font-semibold t-muted">0 / 0 tugas (0%)</span>
                             </div>
-                            <span class="fp-badge fp-badge-green shrink-0">PROGRES</span>
-                        </div>
-                        <div class="h-2 w-full overflow-hidden rounded-full bg-subtle">
-                            <div id="home-task-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--fp-green);"></div>
-                        </div>
-                    </button>
+                            <div class="h-2 w-full overflow-hidden rounded-full bg-subtle">
+                                <div id="home-task-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--fp-green);"></div>
+                            </div>
+                        </button>
+
+                        <button type="button" data-goto="kua" class="w-full text-left space-y-1.5 border-t border-soft pt-2.5">
+                            <div class="flex items-center justify-between gap-2 text-[12px]">
+                                <span class="font-bold t-primary">Persyaratan KUA</span>
+                                <span id="home-stat-kua-sub" class="tabular-nums font-semibold t-muted">0 / 0 syarat (0%)</span>
+                            </div>
+                            <div class="h-2 w-full overflow-hidden rounded-full bg-subtle">
+                                <div id="home-kua-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: #0EA5E9;"></div>
+                            </div>
+                        </button>
+
+                        <button type="button" data-goto="seserahan" class="w-full text-left space-y-1.5 border-t border-soft pt-2.5">
+                            <div class="flex items-center justify-between gap-2 text-[12px]">
+                                <span class="font-bold t-primary">Seserahan &amp; Mahar</span>
+                                <span id="home-stat-seserahan-sub" class="tabular-nums font-semibold t-muted">0 / 0 item (0%)</span>
+                            </div>
+                            <div class="h-2 w-full overflow-hidden rounded-full bg-subtle">
+                                <div id="home-seserahan-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: #F59E0B;"></div>
+                            </div>
+                        </button>
+
+                        <button type="button" data-goto="budget" class="w-full text-left space-y-1.5 border-t border-soft pt-2.5">
+                            <div class="flex items-center justify-between gap-2 text-[12px]">
+                                <span class="font-bold t-primary">Vendor Deal / DP</span>
+                                <span id="home-stat-vendor-sub" class="tabular-nums font-semibold t-muted">0 / 0 deal/DP (0%)</span>
+                            </div>
+                            <div class="h-2 w-full overflow-hidden rounded-full bg-subtle">
+                                <div id="home-vendor-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: #8B5CF6;"></div>
+                            </div>
+                        </button>
+                    </div>
 
                     <button type="button" data-goto="guests" class="fp-glass-card fp-glass-card-interactive w-full p-3.5 text-left flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <p class="text-[14px] font-bold t-primary">Daftar Tamu &amp; RSVP</p>
+                            <p class="text-[13.5px] font-bold t-primary">Daftar Tamu &amp; RSVP</p>
                             <p id="home-stat-guests-sub" class="tabular-nums text-[11.5px] t-muted mt-0.5">0 diundang · 0 hadir · 0 belum kirim</p>
                         </div>
                         <span class="fp-badge fp-badge-amber shrink-0">RSVP</span>
@@ -229,10 +259,10 @@
                 </div>
             </section>
 
-            <!-- SCREEN 2: BUDGET TRACKER -->
+            <!-- SCREEN 2: BUDGET & VENDOR -->
             <section id="view-budget" class="wp-screen hidden ios-scroll-content space-y-3.5">
                 <div class="flex items-center justify-between gap-2">
-                    <p class="text-[12px] font-semibold t-muted">Ketuk kartu kategori untuk edit nominal</p>
+                    <button type="button" data-goto="expenses" class="fp-chip-btn shrink-0">Catat Pengeluaran</button>
                     <button type="button" id="add-budget-btn" class="fp-btn fp-btn-primary py-2 px-3.5">+ Kategori</button>
                 </div>
 
@@ -266,6 +296,15 @@
                         <p class="mb-2.5 fp-font-pixel text-[10px] t-muted">Anggaran per Event</p>
                         <div id="event-budgets-list" class="grid grid-cols-2 gap-2.5"></div>
                     </div>
+                </div>
+
+                <!-- Search Budget & Vendor -->
+                <div class="fp-search-wrap">
+                    <svg class="fp-search-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <label for="budget-search-input" class="sr-only">Cari kategori atau vendor</label>
+                    <input id="budget-search-input" type="search" placeholder="Cari kategori, vendor, atau paket..." class="fp-input fp-search-input">
                 </div>
 
                 <!-- Event Filter Pills -->
@@ -309,6 +348,10 @@
 
             <!-- SCREEN 4: DAFTAR TAMU -->
             <section id="view-guests" class="wp-screen hidden ios-scroll-content space-y-3.5">
+                <div class="fp-glass-card px-4 py-2.5 flex items-center justify-between gap-2 text-[12px]">
+                    <span class="font-semibold t-muted">Target Undangan</span>
+                    <span id="guest-target-banner" class="font-bold t-primary truncate">350 Undangan (1.200 Pax)</span>
+                </div>
                 <div class="fp-glass-card grid grid-cols-4 divide-x border-soft py-3 text-center">
                     <div>
                         <p id="guest-stat-total" class="tabular-nums text-[18px] font-extrabold t-primary">0</p>
@@ -350,7 +393,173 @@
                 <div id="guests-list" class="space-y-2.5"></div>
             </section>
 
-            <!-- SCREEN 5: SETTING & PROFIL -->
+            <!-- SCREEN 5: PLANNER HUB -->
+            <section id="view-planner" class="wp-screen hidden ios-scroll-content space-y-3.5">
+                <div class="space-y-2.5">
+                    <h2 class="px-1 fp-font-pixel text-[10px] t-muted">Modul Persiapan</h2>
+
+                    <button type="button" data-goto="expenses" class="fp-glass-card fp-glass-card-interactive w-full p-4 text-left flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-[14.5px] font-bold t-primary">Catatan Pengeluaran</p>
+                            <p id="hub-exp-sub" class="tabular-nums text-[12px] t-muted mt-0.5">0 transaksi · Rp 0</p>
+                        </div>
+                        <span class="fp-badge fp-badge-green shrink-0">Buka</span>
+                    </button>
+
+                    <button type="button" data-goto="kua" class="fp-glass-card fp-glass-card-interactive w-full p-4 text-left space-y-2">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-[14.5px] font-bold t-primary">Persyaratan Nikah (KUA)</p>
+                                <p id="hub-kua-sub" class="tabular-nums text-[12px] t-muted mt-0.5">0 / 15 dokumen selesai</p>
+                            </div>
+                            <span class="fp-badge fp-badge-mono shrink-0">KUA</span>
+                        </div>
+                        <div class="h-2 w-full overflow-hidden rounded-full bg-subtle">
+                            <div id="hub-kua-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: #0EA5E9;"></div>
+                        </div>
+                    </button>
+
+                    <button type="button" data-goto="seserahan" class="fp-glass-card fp-glass-card-interactive w-full p-4 text-left space-y-2">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-[14.5px] font-bold t-primary">Seserahan &amp; Mahar</p>
+                                <p id="hub-seserahan-sub" class="tabular-nums text-[12px] t-muted mt-0.5">0 / 11 siap · Rp 0</p>
+                            </div>
+                            <span class="fp-badge fp-badge-amber shrink-0">Belanja</span>
+                        </div>
+                        <div class="h-2 w-full overflow-hidden rounded-full bg-subtle">
+                            <div id="hub-seserahan-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: #F59E0B;"></div>
+                        </div>
+                    </button>
+
+                    <button type="button" data-goto="rundown" class="fp-glass-card fp-glass-card-interactive w-full p-4 text-left flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-[14.5px] font-bold t-primary">Rundown Hari H</p>
+                            <p id="hub-rundown-sub" class="tabular-nums text-[12px] t-muted mt-0.5">15 sesi acara terjadwal</p>
+                        </div>
+                        <span class="fp-badge fp-badge-mono shrink-0">Jadwal</span>
+                    </button>
+                </div>
+
+                <!-- Ringkasan Data Mempelai -->
+                <div class="fp-glass-card p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h2 class="fp-font-pixel text-[10px] t-muted">Info Acara</h2>
+                        <button type="button" data-goto="setting" class="text-[11.5px] font-bold t-primary underline">Ubah</button>
+                    </div>
+                    <div class="space-y-2 text-[12px]">
+                        <div class="flex items-start justify-between gap-2 border-b border-soft pb-2">
+                            <span class="t-muted shrink-0">CPP</span>
+                            <span id="hub-couple-cpp" class="font-semibold t-primary text-right">-</span>
+                        </div>
+                        <div class="flex items-start justify-between gap-2 border-b border-soft pb-2">
+                            <span class="t-muted shrink-0">CPW</span>
+                            <span id="hub-couple-cpw" class="font-semibold t-primary text-right">-</span>
+                        </div>
+                        <div class="flex items-start justify-between gap-2 border-b border-soft pb-2">
+                            <span class="t-muted shrink-0">Gedung</span>
+                            <span id="hub-couple-venue" class="font-semibold t-primary text-right">Belum ditentukan</span>
+                        </div>
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="t-muted shrink-0">WO</span>
+                            <span id="hub-couple-wo" class="font-semibold t-primary text-right">Belum ditentukan</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SUB-SCREEN: PENGELUARAN -->
+            <section id="view-expenses" class="wp-screen hidden ios-scroll-content space-y-3.5">
+                <div class="fp-glass-card p-4 space-y-1">
+                    <p class="fp-font-pixel text-[10px] t-muted">Total Pengeluaran Tercatat</p>
+                    <p id="expense-total-amount" class="tabular-nums text-[22px] font-extrabold t-green">Rp 0</p>
+                    <p id="expense-total-count" class="tabular-nums text-[11.5px] t-muted">0 transaksi</p>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                    <div id="expense-filter-pills" class="no-scrollbar flex gap-1.5 overflow-x-auto pb-0.5 flex-1">
+                        <button type="button" data-xfilter="ALL" class="fp-chip-btn active shrink-0">Semua</button>
+                        <button type="button" data-xfilter="DP" class="fp-chip-btn shrink-0">DP</button>
+                        <button type="button" data-xfilter="Cicilan" class="fp-chip-btn shrink-0">Cicilan</button>
+                        <button type="button" data-xfilter="Pelunasan" class="fp-chip-btn shrink-0">Pelunasan</button>
+                        <button type="button" data-xfilter="Tunai" class="fp-chip-btn shrink-0">Tunai</button>
+                    </div>
+                    <button type="button" id="add-expense-btn" class="fp-btn fp-btn-primary shrink-0 px-3.5">+ Catat</button>
+                </div>
+
+                <div id="expenses-list" class="space-y-2.5"></div>
+            </section>
+
+            <!-- SUB-SCREEN: PERSYARATAN NIKAH (KUA) -->
+            <section id="view-kua" class="wp-screen hidden ios-scroll-content space-y-3.5">
+                <div class="fp-glass-card p-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <p class="fp-font-pixel text-[10px] t-muted">Progres Dokumen KUA</p>
+                            <p id="kua-progress-text" class="mt-1 text-[13.5px] font-bold t-primary">0 dari 15 dokumen selesai</p>
+                        </div>
+                        <span id="kua-progress-pct" class="tabular-nums text-[20px] font-extrabold t-green">0%</span>
+                    </div>
+                    <div class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-subtle">
+                        <div id="kua-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: #0EA5E9;"></div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                    <div id="kua-filter-pills" class="flex gap-1.5">
+                        <button type="button" data-kfilter="ALL" class="fp-chip-btn active">Semua</button>
+                        <button type="button" data-kfilter="OPEN" class="fp-chip-btn">Belum</button>
+                        <button type="button" data-kfilter="DONE" class="fp-chip-btn">Selesai</button>
+                    </div>
+                    <button type="button" id="add-kua-btn" class="fp-btn fp-btn-primary py-2 px-3.5">+ Syarat</button>
+                </div>
+
+                <div id="kua-list" class="space-y-2.5"></div>
+            </section>
+
+            <!-- SUB-SCREEN: SESERAHAN & MAHAR -->
+            <section id="view-seserahan" class="wp-screen hidden ios-scroll-content space-y-3.5">
+                <div class="fp-glass-card p-4 grid grid-cols-3 gap-2 text-center">
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-semibold t-muted">Status</p>
+                        <p id="seserahan-stat-count" class="tabular-nums text-[12.5px] font-extrabold t-primary mt-0.5 truncate">0 / 0 Siap</p>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-semibold t-muted">Estimasi</p>
+                        <p id="seserahan-stat-est" class="tabular-nums text-[12.5px] font-extrabold t-primary mt-0.5 truncate">Rp 0</p>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-semibold t-muted">Aktual</p>
+                        <p id="seserahan-stat-actual" class="tabular-nums text-[12.5px] font-extrabold t-green mt-0.5 truncate">Rp 0</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                    <div id="seserahan-filter-pills" class="flex gap-1.5">
+                        <button type="button" data-sfilter="ALL" class="fp-chip-btn active">Semua</button>
+                        <button type="button" data-sfilter="OPEN" class="fp-chip-btn">Belum</button>
+                        <button type="button" data-sfilter="DONE" class="fp-chip-btn">Siap</button>
+                    </div>
+                    <button type="button" id="add-seserahan-btn" class="fp-btn fp-btn-primary py-2 px-3.5">+ Item</button>
+                </div>
+
+                <div id="seserahan-list" class="space-y-2.5"></div>
+            </section>
+
+            <!-- SUB-SCREEN: RUNDOWN HARI H -->
+            <section id="view-rundown" class="wp-screen hidden ios-scroll-content space-y-3.5">
+                <div class="fp-glass-card p-4 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p id="rundown-date-label" class="text-[14px] font-bold t-primary truncate">12 September 2027</p>
+                        <p id="rundown-venue-label" class="text-[11.5px] t-muted mt-0.5 truncate">Atur gedung &amp; WO di Setting</p>
+                    </div>
+                    <button type="button" id="add-rundown-btn" class="fp-btn fp-btn-primary shrink-0 px-3.5">+ Sesi</button>
+                </div>
+
+                <div id="rundown-list" class="space-y-2.5"></div>
+            </section>
+
+            <!-- SCREEN: SETTING & PROFIL (Diakses lewat Menu Samping) -->
             <section id="view-setting" class="wp-screen hidden ios-scroll-content space-y-4">
 
                 <!-- Profil Pernikahan -->
@@ -363,6 +572,36 @@
                     <div class="min-w-0 overflow-hidden">
                         <label for="setting-wedding-date" class="mb-1 block text-[12px] font-semibold t-secondary">Tanggal Pernikahan</label>
                         <input id="setting-wedding-date" type="date" class="fp-input font-semibold">
+                    </div>
+                    <div class="grid grid-cols-1 gap-2.5 border-t border-soft pt-3">
+                        <div>
+                            <label for="setting-cpp-name" class="mb-1 block text-[11.5px] font-semibold t-secondary">Nama Lengkap CPP</label>
+                            <input id="setting-cpp-name" type="text" class="fp-input">
+                        </div>
+                        <div>
+                            <label for="setting-cpp-phone" class="mb-1 block text-[11.5px] font-semibold t-secondary">Kontak CPP</label>
+                            <input id="setting-cpp-phone" type="tel" class="fp-input">
+                        </div>
+                        <div>
+                            <label for="setting-cpw-name" class="mb-1 block text-[11.5px] font-semibold t-secondary">Nama Lengkap CPW</label>
+                            <input id="setting-cpw-name" type="text" class="fp-input">
+                        </div>
+                        <div>
+                            <label for="setting-cpw-phone" class="mb-1 block text-[11.5px] font-semibold t-secondary">Kontak CPW</label>
+                            <input id="setting-cpw-phone" type="tel" class="fp-input">
+                        </div>
+                        <div>
+                            <label for="setting-venue" class="mb-1 block text-[11.5px] font-semibold t-secondary">Lokasi &amp; Gedung Acara</label>
+                            <input id="setting-venue" type="text" placeholder="Contoh: Asrama Haji" class="fp-input">
+                        </div>
+                        <div>
+                            <label for="setting-wo" class="mb-1 block text-[11.5px] font-semibold t-secondary">Wedding Organizer (WO)</label>
+                            <input id="setting-wo" type="text" placeholder="Nama WO / koordinator" class="fp-input">
+                        </div>
+                        <div>
+                            <label for="setting-target-guests" class="mb-1 block text-[11.5px] font-semibold t-secondary">Target Undangan</label>
+                            <input id="setting-target-guests" type="text" placeholder="350 Undangan (1.200 Pax)" class="fp-input">
+                        </div>
                     </div>
                 </div>
 
@@ -423,7 +662,7 @@
                     <h2 class="fp-font-pixel text-[10.5px] t-muted">Reset Data</h2>
                     <button type="button" id="open-reset-btn" class="fp-btn fp-btn-danger w-full">Reset Semua Value ke 0</button>
                     <p class="text-[11.5px] t-muted leading-relaxed">
-                        Mengosongkan angka anggaran, vendor, tamu, dan progres tugas ke 0. Nama pasangan, tanggal nikah, 4 Event, dan 17 kategori default tetap aman.
+                        Mengosongkan angka anggaran, vendor, pengeluaran, tamu, dan progres checklist ke 0. Nama pasangan, tanggal nikah, daftar kategori, dan rundown tetap aman.
                     </p>
                 </div>
             </section>
@@ -459,12 +698,11 @@
                     </svg>
                     <span>Tamu</span>
                 </button>
-                <button type="button" class="ios-tab-item" data-screen="setting" aria-label="Setting">
+                <button type="button" class="ios-tab-item" data-screen="planner" aria-label="Planner">
                     <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
                     </svg>
-                    <span>Setting</span>
+                    <span>Planner</span>
                 </button>
             </nav>
         </div>
@@ -497,16 +735,24 @@
                             <span class="text-[11px] opacity-70">Ringkasan</span>
                         </button>
                         <button type="button" class="drawer-nav-item" data-drawer-screen="budget">
-                            <span>Budget Tracker</span>
-                            <span id="drawer-budget-count" class="fp-badge fp-badge-mono">17 Item</span>
+                            <span>Budget &amp; Vendor</span>
+                            <span id="drawer-budget-count" class="fp-badge fp-badge-mono">20 Pos</span>
+                        </button>
+                        <button type="button" class="drawer-nav-item" data-drawer-screen="expenses">
+                            <span>Pengeluaran</span>
+                            <span id="drawer-expense-count" class="fp-badge fp-badge-green">0 Catatan</span>
                         </button>
                         <button type="button" class="drawer-nav-item" data-drawer-screen="tasks">
-                            <span>Checklist Tugas</span>
-                            <span class="fp-badge fp-badge-green">Progres</span>
+                            <span>Tugas &amp; Timeline</span>
+                            <span class="fp-badge fp-badge-mono">Checklist</span>
                         </button>
                         <button type="button" class="drawer-nav-item" data-drawer-screen="guests">
                             <span>Daftar Tamu</span>
                             <span class="fp-badge fp-badge-amber">RSVP</span>
+                        </button>
+                        <button type="button" class="drawer-nav-item" data-drawer-screen="planner">
+                            <span>Planner Lainnya</span>
+                            <span class="text-[11px] opacity-70">KUA / Mahar</span>
                         </button>
                         <button type="button" class="drawer-nav-item" data-drawer-screen="setting">
                             <span>Setting &amp; Profil</span>
@@ -643,13 +889,42 @@
                             <input id="edit-budget-category" type="text" required placeholder="CONTOH: CATERING" class="fp-input uppercase">
                         </div>
                     </div>
-                    <div>
-                        <label for="edit-budget-vendor" class="mb-1 block text-[11px] font-semibold t-secondary">Nama Vendor</label>
-                        <input id="edit-budget-vendor" type="text" placeholder="Contoh: Dekorasi Bahagia" class="fp-input">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="edit-budget-vendor" class="mb-1 block text-[11px] font-semibold t-secondary">Nama Vendor</label>
+                            <input id="edit-budget-vendor" type="text" placeholder="Contoh: Dekorasi Bahagia" class="fp-input">
+                        </div>
+                        <div>
+                            <div class="mb-1 flex items-center justify-between gap-1">
+                                <label for="edit-budget-contact" class="block text-[11px] font-semibold t-secondary">Kontak / WA</label>
+                                <a id="budget-vendor-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-[10.5px] font-bold t-green underline">WA</a>
+                            </div>
+                            <input id="edit-budget-contact" type="text" placeholder="0812xxxx" class="fp-input">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="edit-budget-package" class="mb-1 block text-[11px] font-semibold t-secondary">Paket Dipilih</label>
+                            <input id="edit-budget-package" type="text" placeholder="Opsional" class="fp-input">
+                        </div>
+                        <div>
+                            <label for="edit-budget-vstatus" class="mb-1 block text-[11px] font-semibold t-secondary">Status Vendor</label>
+                            <select id="edit-budget-vstatus" class="fp-input">
+                                <option value="Belum Cari">Belum Cari</option>
+                                <option value="Survey">Survey</option>
+                                <option value="DP">DP</option>
+                                <option value="Deal / Kontrak">Deal / Kontrak</option>
+                                <option value="Lunas">Lunas</option>
+                            </select>
+                        </div>
                     </div>
                     <div>
-                        <label for="edit-budget-contact" class="mb-1 block text-[11px] font-semibold t-secondary">Kontak / No. WA</label>
-                        <input id="edit-budget-contact" type="text" placeholder="Contoh: 0812xxxx" class="fp-input">
+                        <label for="edit-budget-tm" class="mb-1 block text-[11px] font-semibold t-secondary">Jadwal TM / Fitting</label>
+                        <input id="edit-budget-tm" type="text" placeholder="Contoh: 10 Agustus 2027, 10:00" class="fp-input">
+                    </div>
+                    <div>
+                        <label for="edit-budget-note" class="mb-1 block text-[11px] font-semibold t-secondary">Catatan Penting</label>
+                        <textarea id="edit-budget-note" rows="2" placeholder="Detail kontrak, bonus, atau jadwal pelunasan" class="fp-input"></textarea>
                     </div>
 
                     <div class="rounded-2xl bg-subtle p-3 space-y-3">
@@ -713,6 +988,10 @@
                         </div>
                     </div>
 
+                    <button type="button" id="budget-record-expense-btn" class="fp-btn fp-btn-green hidden w-full">
+                        + Catat Pengeluaran / DP untuk Item Ini
+                    </button>
+
                     <button type="button" id="delete-budget-sheet-btn" class="fp-btn fp-btn-danger hidden w-full">
                         Hapus Kategori Ini
                     </button>
@@ -744,14 +1023,24 @@
                                 <option value="Umum">Umum</option>
                             </select>
                         </div>
+                        <div>
+                            <label for="edit-task-status" class="mb-1 block text-[11px] font-semibold t-secondary">Status</label>
+                            <select id="edit-task-status" class="fp-input">
+                                <option value="Belum Mulai">Belum Mulai</option>
+                                <option value="Proses">Proses</option>
+                                <option value="Selesai">Selesai</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
                         <div class="min-w-0 overflow-hidden">
                             <label for="edit-task-date" class="mb-1 block text-[11px] font-semibold t-secondary">Target Tanggal</label>
                             <input id="edit-task-date" type="date" class="fp-input">
                         </div>
-                    </div>
-                    <div>
-                        <label for="edit-task-vendor" class="mb-1 block text-[11px] font-semibold t-secondary">Vendor / PIC</label>
-                        <input id="edit-task-vendor" type="text" placeholder="Opsional" class="fp-input">
+                        <div>
+                            <label for="edit-task-vendor" class="mb-1 block text-[11px] font-semibold t-secondary">PIC</label>
+                            <input id="edit-task-vendor" type="text" placeholder="Berdua / WO" class="fp-input">
+                        </div>
                     </div>
                     <div>
                         <label for="edit-task-note" class="mb-1 block text-[11px] font-semibold t-secondary">Catatan</label>
@@ -825,6 +1114,265 @@
             </div>
         </div>
 
+        <!-- Sheet: Catat / Edit Pengeluaran -->
+        <div id="expense-sheet" role="dialog" aria-modal="true" aria-labelledby="expense-sheet-title" class="hidden fp-modal-backdrop absolute inset-0 z-50 flex items-end justify-center p-3" style="background: var(--fp-scrim);">
+            <div class="fp-glass-modal fp-modal-sheet w-full max-w-[390px] max-h-[88%] flex flex-col overflow-hidden">
+                <div class="px-4 py-3 border-b border-soft flex items-center justify-between">
+                    <button type="button" id="close-expense-sheet-btn" class="text-[13px] font-semibold t-muted min-h-[38px] px-1">Batal</button>
+                    <h3 id="expense-sheet-title" class="fp-font-display text-[13px] t-primary">Catat Pengeluaran</h3>
+                    <button type="button" id="save-expense-sheet-btn" class="text-[13px] font-extrabold t-primary min-h-[38px] px-1">Simpan</button>
+                </div>
+                <form id="expense-sheet-form" class="p-4 space-y-3 overflow-y-auto no-scrollbar">
+                    <input type="hidden" id="edit-expense-id">
+                    <div>
+                        <label for="edit-expense-budget-id" class="mb-1 block text-[11px] font-semibold t-secondary">Tautkan ke Item Budget / Vendor</label>
+                        <select id="edit-expense-budget-id" class="fp-input"></select>
+                    </div>
+                    <div>
+                        <label for="edit-expense-item" class="mb-1 block text-[11px] font-semibold t-secondary">Item / Keperluan</label>
+                        <input id="edit-expense-item" type="text" required placeholder="Contoh: DP Gedung Asrama Haji" class="fp-input">
+                    </div>
+                    <div class="rounded-2xl bg-subtle p-3 space-y-2">
+                        <div class="flex items-center justify-between text-[11px]">
+                            <label for="edit-expense-amount" class="font-semibold t-secondary">Nominal (Rp)</label>
+                            <span id="hint-expense-amount" class="font-bold t-green">Rp 0</span>
+                        </div>
+                        <div class="relative">
+                            <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-bold t-muted">Rp</span>
+                            <input id="edit-expense-amount" type="text" inputmode="numeric" data-rupiah="hint-expense-amount" class="fp-input tabular-nums pl-9 text-right font-bold t-green" placeholder="0">
+                        </div>
+                        <div class="flex flex-wrap gap-1.5" data-quick-target="edit-expense-amount">
+                            <button type="button" data-add="100000" class="fp-chip-btn">+100rb</button>
+                            <button type="button" data-add="500000" class="fp-chip-btn">+500rb</button>
+                            <button type="button" data-add="1000000" class="fp-chip-btn">+1jt</button>
+                            <button type="button" data-add="5000000" class="fp-chip-btn">+5jt</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="min-w-0 overflow-hidden">
+                            <label for="edit-expense-date" class="mb-1 block text-[11px] font-semibold t-secondary">Tanggal</label>
+                            <input id="edit-expense-date" type="date" class="fp-input">
+                        </div>
+                        <div>
+                            <label for="edit-expense-type" class="mb-1 block text-[11px] font-semibold t-secondary">Jenis Bayar</label>
+                            <select id="edit-expense-type" class="fp-input">
+                                <option value="DP">DP</option>
+                                <option value="Cicilan">Cicilan</option>
+                                <option value="Pelunasan">Pelunasan</option>
+                                <option value="Tunai">Tunai</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="edit-expense-method" class="mb-1 block text-[11px] font-semibold t-secondary">Metode</label>
+                            <select id="edit-expense-method" class="fp-input">
+                                <option value="Transfer Bank">Transfer Bank</option>
+                                <option value="E-Wallet">E-Wallet</option>
+                                <option value="QRIS">QRIS</option>
+                                <option value="Tunai">Tunai</option>
+                                <option value="Kartu Debit/Kredit">Kartu Debit/Kredit</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="edit-expense-status" class="mb-1 block text-[11px] font-semibold t-secondary">Status</label>
+                            <select id="edit-expense-status" class="fp-input">
+                                <option value="Lunas">Lunas</option>
+                                <option value="Pending">Pending</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="edit-expense-vendor" class="mb-1 block text-[11px] font-semibold t-secondary">Vendor / Penerima</label>
+                        <input id="edit-expense-vendor" type="text" placeholder="Nama vendor atau rekening tujuan" class="fp-input">
+                    </div>
+                    <div>
+                        <label for="edit-expense-note" class="mb-1 block text-[11px] font-semibold t-secondary">Catatan</label>
+                        <textarea id="edit-expense-note" rows="2" placeholder="Nomor referensi atau catatan tambahan" class="fp-input"></textarea>
+                    </div>
+                    <label class="flex min-h-[44px] items-center justify-between gap-2 border-t border-soft pt-2">
+                        <span class="text-[12.5px] font-semibold t-primary">Otomatis tambah ke Dibayar item Budget</span>
+                        <input id="edit-expense-sync" type="checkbox" checked class="h-5 w-5 shrink-0 accent-emerald-600">
+                    </label>
+                    <button type="button" id="delete-expense-sheet-btn" class="fp-btn fp-btn-danger hidden w-full">
+                        Hapus Pengeluaran Ini
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sheet: Edit / Tambah Dokumen KUA -->
+        <div id="kua-sheet" role="dialog" aria-modal="true" aria-labelledby="kua-sheet-title" class="hidden fp-modal-backdrop absolute inset-0 z-50 flex items-end justify-center p-3" style="background: var(--fp-scrim);">
+            <div class="fp-glass-modal fp-modal-sheet w-full max-w-[390px] max-h-[85%] flex flex-col overflow-hidden">
+                <div class="px-4 py-3 border-b border-soft flex items-center justify-between">
+                    <button type="button" id="close-kua-sheet-btn" class="text-[13px] font-semibold t-muted min-h-[38px] px-1">Batal</button>
+                    <h3 id="kua-sheet-title" class="fp-font-display text-[13px] t-primary">Dokumen KUA</h3>
+                    <button type="button" id="save-kua-sheet-btn" class="text-[13px] font-extrabold t-primary min-h-[38px] px-1">Simpan</button>
+                </div>
+                <form id="kua-sheet-form" class="p-4 space-y-3 overflow-y-auto no-scrollbar">
+                    <input type="hidden" id="edit-kua-id">
+                    <div>
+                        <label for="edit-kua-name" class="mb-1 block text-[11px] font-semibold t-secondary">Nama Dokumen / Syarat</label>
+                        <input id="edit-kua-name" type="text" required class="fp-input">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="edit-kua-party" class="mb-1 block text-[11px] font-semibold t-secondary">Pihak</label>
+                            <select id="edit-kua-party" class="fp-input">
+                                <option value="Berdua">Berdua</option>
+                                <option value="CPP">CPP</option>
+                                <option value="CPW">CPW</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="edit-kua-status" class="mb-1 block text-[11px] font-semibold t-secondary">Status</label>
+                            <select id="edit-kua-status" class="fp-input">
+                                <option value="Belum Diurus">Belum Diurus</option>
+                                <option value="Proses">Proses</option>
+                                <option value="Selesai">Selesai</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="edit-kua-inst" class="mb-1 block text-[11px] font-semibold t-secondary">Instansi Pengurus</label>
+                        <input id="edit-kua-inst" type="text" placeholder="Kelurahan / KUA / Puskesmas" class="fp-input">
+                    </div>
+                    <div>
+                        <label for="edit-kua-note" class="mb-1 block text-[11px] font-semibold t-secondary">Keterangan / Jumlah Lembar</label>
+                        <textarea id="edit-kua-note" rows="2" class="fp-input"></textarea>
+                    </div>
+                    <label class="flex min-h-[44px] items-center justify-between border-t border-soft pt-2">
+                        <span class="text-[13.5px] font-semibold t-primary">Sudah Selesai</span>
+                        <input id="edit-kua-done" type="checkbox" class="h-5 w-5 accent-emerald-600">
+                    </label>
+                    <button type="button" id="delete-kua-sheet-btn" class="fp-btn fp-btn-danger hidden w-full">
+                        Hapus Dokumen Ini
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sheet: Edit / Tambah Seserahan & Mahar -->
+        <div id="seserahan-sheet" role="dialog" aria-modal="true" aria-labelledby="seserahan-sheet-title" class="hidden fp-modal-backdrop absolute inset-0 z-50 flex items-end justify-center p-3" style="background: var(--fp-scrim);">
+            <div class="fp-glass-modal fp-modal-sheet w-full max-w-[390px] max-h-[88%] flex flex-col overflow-hidden">
+                <div class="px-4 py-3 border-b border-soft flex items-center justify-between">
+                    <button type="button" id="close-seserahan-sheet-btn" class="text-[13px] font-semibold t-muted min-h-[38px] px-1">Batal</button>
+                    <h3 id="seserahan-sheet-title" class="fp-font-display text-[13px] t-primary">Seserahan / Mahar</h3>
+                    <button type="button" id="save-seserahan-sheet-btn" class="text-[13px] font-extrabold t-primary min-h-[38px] px-1">Simpan</button>
+                </div>
+                <form id="seserahan-sheet-form" class="p-4 space-y-3 overflow-y-auto no-scrollbar">
+                    <input type="hidden" id="edit-ssr-id">
+                    <div>
+                        <label for="edit-ssr-category" class="mb-1 block text-[11px] font-semibold t-secondary">Kategori</label>
+                        <input id="edit-ssr-category" type="text" required placeholder="MAHAR / SKINCARE / BUSANA" class="fp-input uppercase">
+                    </div>
+                    <div>
+                        <label for="edit-ssr-name" class="mb-1 block text-[11px] font-semibold t-secondary">Nama Barang</label>
+                        <input id="edit-ssr-name" type="text" placeholder="Contoh: Seperangkat Alat Sholat" class="fp-input">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="edit-ssr-buyer" class="mb-1 block text-[11px] font-semibold t-secondary">Pembeli</label>
+                            <select id="edit-ssr-buyer" class="fp-input">
+                                <option value="CPP">CPP</option>
+                                <option value="CPW">CPW</option>
+                                <option value="Berdua">Berdua</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="edit-ssr-status" class="mb-1 block text-[11px] font-semibold t-secondary">Status</label>
+                            <select id="edit-ssr-status" class="fp-input">
+                                <option value="Belum Beli">Belum Beli</option>
+                                <option value="Sudah Beli">Sudah Beli</option>
+                                <option value="Packing">Packing</option>
+                                <option value="Siap">Siap</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-subtle p-3 space-y-2.5">
+                        <div>
+                            <div class="mb-1 flex items-center justify-between text-[11px]">
+                                <label for="edit-ssr-est" class="font-semibold t-secondary">Estimasi Harga</label>
+                                <span id="hint-ssr-est" class="font-bold t-primary">Rp 0</span>
+                            </div>
+                            <input id="edit-ssr-est" type="text" inputmode="numeric" data-rupiah="hint-ssr-est" class="fp-input tabular-nums text-right font-bold" placeholder="0">
+                        </div>
+                        <div>
+                            <div class="mb-1 flex items-center justify-between text-[11px]">
+                                <label for="edit-ssr-actual" class="font-semibold t-secondary">Harga Aktual</label>
+                                <span id="hint-ssr-actual" class="font-bold t-green">Rp 0</span>
+                            </div>
+                            <input id="edit-ssr-actual" type="text" inputmode="numeric" data-rupiah="hint-ssr-actual" class="fp-input tabular-nums text-right font-bold t-green" placeholder="0">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="edit-ssr-note" class="mb-1 block text-[11px] font-semibold t-secondary">Catatan</label>
+                        <textarea id="edit-ssr-note" rows="2" class="fp-input"></textarea>
+                    </div>
+                    <label class="flex min-h-[44px] items-center justify-between border-t border-soft pt-2">
+                        <span class="text-[13.5px] font-semibold t-primary">Sudah Siap / Terpacking</span>
+                        <input id="edit-ssr-done" type="checkbox" class="h-5 w-5 accent-emerald-600">
+                    </label>
+                    <button type="button" id="delete-seserahan-sheet-btn" class="fp-btn fp-btn-danger hidden w-full">
+                        Hapus Item Ini
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sheet: Edit / Tambah Rundown -->
+        <div id="rundown-sheet" role="dialog" aria-modal="true" aria-labelledby="rundown-sheet-title" class="hidden fp-modal-backdrop absolute inset-0 z-50 flex items-end justify-center p-3" style="background: var(--fp-scrim);">
+            <div class="fp-glass-modal fp-modal-sheet w-full max-w-[390px] max-h-[88%] flex flex-col overflow-hidden">
+                <div class="px-4 py-3 border-b border-soft flex items-center justify-between">
+                    <button type="button" id="close-rundown-sheet-btn" class="text-[13px] font-semibold t-muted min-h-[38px] px-1">Batal</button>
+                    <h3 id="rundown-sheet-title" class="fp-font-display text-[13px] t-primary">Sesi Rundown</h3>
+                    <button type="button" id="save-rundown-sheet-btn" class="text-[13px] font-extrabold t-primary min-h-[38px] px-1">Simpan</button>
+                </div>
+                <form id="rundown-sheet-form" class="p-4 space-y-3 overflow-y-auto no-scrollbar">
+                    <input type="hidden" id="edit-rnd-id">
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label for="edit-rnd-start" class="mb-1 block text-[11px] font-semibold t-secondary">Mulai</label>
+                            <input id="edit-rnd-start" type="text" required placeholder="08:00" class="fp-input tabular-nums text-center">
+                        </div>
+                        <div>
+                            <label for="edit-rnd-end" class="mb-1 block text-[11px] font-semibold t-secondary">Selesai</label>
+                            <input id="edit-rnd-end" type="text" placeholder="08:30" class="fp-input tabular-nums text-center">
+                        </div>
+                        <div>
+                            <label for="edit-rnd-duration" class="mb-1 block text-[11px] font-semibold t-secondary">Durasi</label>
+                            <input id="edit-rnd-duration" type="text" placeholder="30 Menit" class="fp-input">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="edit-rnd-activity" class="mb-1 block text-[11px] font-semibold t-secondary">Kegiatan / Sesi</label>
+                        <input id="edit-rnd-activity" type="text" required class="fp-input">
+                    </div>
+                    <div>
+                        <label for="edit-rnd-location" class="mb-1 block text-[11px] font-semibold t-secondary">Lokasi</label>
+                        <input id="edit-rnd-location" type="text" class="fp-input">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="edit-rnd-pic" class="mb-1 block text-[11px] font-semibold t-secondary">PIC</label>
+                            <input id="edit-rnd-pic" type="text" class="fp-input">
+                        </div>
+                        <div>
+                            <label for="edit-rnd-vendors" class="mb-1 block text-[11px] font-semibold t-secondary">Vendor Terlibat</label>
+                            <input id="edit-rnd-vendors" type="text" class="fp-input">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="edit-rnd-notes" class="mb-1 block text-[11px] font-semibold t-secondary">Perlengkapan / Catatan Teknis</label>
+                        <textarea id="edit-rnd-notes" rows="2" class="fp-input"></textarea>
+                    </div>
+                    <button type="button" id="delete-rundown-sheet-btn" class="fp-btn fp-btn-danger hidden w-full">
+                        Hapus Sesi Ini
+                    </button>
+                </form>
+            </div>
+        </div>
+
         <!-- Modal: Konfirmasi Reset -->
         <div id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" class="hidden fp-modal-backdrop absolute inset-0 z-50 flex items-center justify-center p-5" style="background: var(--fp-scrim);">
             <div class="fp-glass-modal fp-modal-sheet max-w-[324px] w-full p-5 space-y-4 text-center">
@@ -832,7 +1380,7 @@
                     <span class="fp-badge fp-badge-amber">KONFIRMASI</span>
                     <h3 id="reset-modal-title" class="fp-font-display text-[15px] t-primary">Reset Semua Value ke 0?</h3>
                     <p class="text-[12px] t-secondary leading-relaxed">
-                        Anggaran, biaya vendor, kontak, daftar tamu, dan progres tugas akan direset ke 0. Nama pasangan, tanggal nikah, 4 Event, dan 17 kategori budget tetap aman.
+                        Anggaran, biaya vendor, pengeluaran, tamu, dan progres checklist akan direset. Nama pasangan, tanggal nikah, daftar kategori, dan rundown tetap aman.
                     </p>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
