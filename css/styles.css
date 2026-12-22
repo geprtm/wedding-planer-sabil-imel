@@ -90,11 +90,11 @@ html[data-theme="light"] {
     --fp-color-scheme: light;
 
     --fp-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --fp-font-display: 'Archivo Black', sans-serif;
-    --fp-font-pixel: 'Silkscreen', monospace;
+    --fp-font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --fp-font-pixel: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --fp-radius-md: 0.75rem;
-    --fp-radius-lg: 1rem;
-    --fp-radius-xl: 1.5rem;
+    --fp-radius-lg: 0.9rem;
+    --fp-radius-xl: 1.25rem;
 }
 
 html[data-theme="dark"] {
@@ -248,14 +248,15 @@ body.fp-theme {
 
 .fp-font-display {
     font-family: var(--fp-font-display);
-    text-transform: uppercase;
-    letter-spacing: -0.02em;
+    font-weight: 800;
+    letter-spacing: -0.025em;
 }
 
 .fp-font-pixel {
     font-family: var(--fp-font-pixel);
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
 }
 
 .fp-text-gradient {
@@ -334,7 +335,7 @@ body.fp-theme {
     background: var(--fp-nav-top-compact);
 }
 
-/* Form Inputs */
+/* Form Inputs (16px minimum prevents iOS Safari auto-zoom on focus) */
 .fp-input {
     display: block;
     width: 100%;
@@ -346,11 +347,15 @@ body.fp-theme {
     border-radius: var(--fp-radius-lg);
     color: var(--fp-text-primary);
     font-family: var(--fp-font-sans);
-    font-size: 14px;
-    line-height: 1.4;
-    padding: 0.68rem 0.9rem;
+    font-size: 16px;
+    line-height: 1.35;
+    padding: 0.62rem 0.85rem;
     transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     color-scheme: var(--fp-color-scheme);
+}
+
+input, select, textarea {
+    font-size: 16px;
 }
 
 .fp-input::placeholder { color: var(--fp-text-muted); }
@@ -373,11 +378,11 @@ select.fp-input option {
     justify-content: center;
     gap: 0.45rem;
     min-height: 44px;
-    font-family: var(--fp-font-display);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 0.7rem 1.1rem;
+    font-family: var(--fp-font-sans);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    letter-spacing: -0.005em;
+    padding: 0.65rem 1rem;
     border-radius: var(--fp-radius-lg);
     border: 1px solid transparent;
     transition: transform 0.16s ease, background-color 0.18s ease, opacity 0.18s ease;
@@ -439,14 +444,16 @@ select.fp-input option {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
-    font-family: var(--fp-font-pixel);
-    font-size: 0.58rem;
+    font-family: var(--fp-font-sans);
+    font-size: 0.625rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 0.22rem 0.62rem;
+    letter-spacing: 0.04em;
+    padding: 0.2rem 0.58rem;
     border-radius: 9999px;
     border: 1px solid transparent;
     line-height: 1.2;
+    white-space: nowrap;
 }
 
 .fp-badge-mono {
@@ -802,16 +809,16 @@ select.fp-input option {
 /* Donut Chart (Ringkasan Budget) */
 .wp-donut-wrap {
     position: relative;
-    width: 128px;
-    height: 128px;
+    width: 116px;
+    height: 116px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .wp-donut-wrap.wp-donut-sm {
-    width: 84px;
-    height: 84px;
+    width: 82px;
+    height: 82px;
 }
 
 .wp-donut-svg {

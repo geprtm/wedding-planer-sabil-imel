@@ -255,18 +255,14 @@
             renderer.renderAll();
         });
 
-        // Manual Sync / Retry
+        // Manual Refresh / Retry
         const runManualSync = async () => {
-            ui.showToast('Menyinkronkan data...');
+            ui.showToast('Memuat data terbaru...');
             const res = await store.pullAll();
-            if (res && res.ok) ui.showToast('Data tersinkronisasi');
-            else ui.showToast('Gagal sinkron. Cek koneksi internet.', true);
+            if (res && res.ok) ui.showToast('Data diperbarui');
+            else ui.showToast('Gagal memuat data. Cek koneksi internet.', true);
         };
         document.getElementById('btn-sync-retry').addEventListener('click', runManualSync);
-        document.getElementById('btn-drawer-sync').addEventListener('click', () => {
-            ui.closeDrawer();
-            runManualSync();
-        });
         document.getElementById('btn-home-sync').addEventListener('click', runManualSync);
 
         // Notifications Modal
@@ -294,8 +290,9 @@
         document.getElementById('btn-drawer-logout').addEventListener('click', doLogout);
         document.getElementById('setting-logout-btn').addEventListener('click', doLogout);
 
-        // Budget Inline Total & Event Budgets
-        document.getElementById('total-budget-input').addEventListener('input', (e) => {
+        // Budget Inline Total & Event Budgets (save on debounce + immediate on blur)
+        const totalBudgetEl = document.getElementById('total-budget-input');
+        totalBudgetEl.addEventListener('input', (e) => {
             const val = ui.parseRupiah(e.target.value);
             e.target.value = ui.formatDot(val);
             clearTimeout(settingsDebounce);
@@ -303,8 +300,14 @@
                 store.updateWorkspaceSettings({ totalBudget: val }).catch((err) => ui.showToast(err.message, true));
             }, 350);
         });
+        totalBudgetEl.addEventListener('blur', (e) => {
+            clearTimeout(settingsDebounce);
+            const val = ui.parseRupiah(e.target.value);
+            store.updateWorkspaceSettings({ totalBudget: val }).catch((err) => ui.showToast(err.message, true));
+        });
 
-        document.getElementById('event-budgets-list').addEventListener('input', (e) => {
+        const evListEl = document.getElementById('event-budgets-list');
+        evListEl.addEventListener('input', (e) => {
             const ev = e.target.dataset.evBudget;
             if (!ev) return;
             const val = ui.parseRupiah(e.target.value);
@@ -313,6 +316,13 @@
             eventBudgetTimers[ev] = setTimeout(() => {
                 store.updateEventBudget(ev, val).catch((err) => ui.showToast(err.message, true));
             }, 350);
+        });
+        evListEl.addEventListener('focusout', (e) => {
+            const ev = e.target.dataset.evBudget;
+            if (!ev) return;
+            clearTimeout(eventBudgetTimers[ev]);
+            const val = ui.parseRupiah(e.target.value);
+            store.updateEventBudget(ev, val).catch((err) => ui.showToast(err.message, true));
         });
 
         // Budget Filter Pills & Cards
@@ -497,13 +507,18 @@
             }
         });
 
-        // Settings: Couple Name, Date, Profile, Team Role Management
-        document.getElementById('setting-couple-name').addEventListener('input', (e) => {
+        // Settings: Couple Name, Date, Profile
+        const coupleEl = document.getElementById('setting-couple-name');
+        coupleEl.addEventListener('input', (e) => {
             const val = e.target.value;
             clearTimeout(settingsDebounce);
             settingsDebounce = setTimeout(() => {
                 store.updateWorkspaceSettings({ coupleName: val }).catch((err) => ui.showToast(err.message, true));
             }, 400);
+        });
+        coupleEl.addEventListener('blur', (e) => {
+            clearTimeout(settingsDebounce);
+            store.updateWorkspaceSettings({ coupleName: e.target.value }).catch((err) => ui.showToast(err.message, true));
         });
         document.getElementById('setting-wedding-date').addEventListener('change', (e) => {
             store.updateWorkspaceSettings({ weddingDate: e.target.value }).catch((err) => ui.showToast(err.message, true));
@@ -518,29 +533,6 @@
                 ui.showToast('Profil Anda diperbarui');
             } catch (err) {
                 ui.showToast(err.message || 'Gagal memperbarui profil', true);
-            }
-        });
-
-        document.getElementById('team-members-list').addEventListener('change', async (e) => {
-            const memberId = e.target.dataset.memberRole;
-            if (!memberId) return;
-            try {
-                await store.updateMemberAccess(memberId, { role: e.target.value });
-                ui.showToast('Role anggota diperbarui');
-            } catch (err) {
-                ui.showToast(err.message || 'Gagal mengubah role', true);
-                renderer.renderAll();
-            }
-        });
-
-        document.getElementById('team-members-list').addEventListener('click', async (e) => {
-            const btn = e.target.closest('[data-member-status]');
-            if (!btn) return;
-            try {
-                await store.updateMemberAccess(btn.dataset.memberStatus, { status: btn.dataset.nextStatus });
-                ui.showToast('Status anggota diperbarui');
-            } catch (err) {
-                ui.showToast(err.message || 'Gagal mengubah status', true);
             }
         });
 
@@ -567,7 +559,7 @@
                 try {
                     const parsed = JSON.parse(String(reader.result));
                     await store.importBackup(parsed);
-                    ui.showToast('Backup JSON berhasil dipulihkan ke Supabase');
+                    ui.showToast('Backup JSON berhasil dipulihkan');
                 } catch (err) {
                     ui.showToast((err && err.message) || 'File JSON tidak valid', true);
                 } finally {

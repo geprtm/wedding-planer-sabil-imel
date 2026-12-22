@@ -23,7 +23,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="css/styles.css">
@@ -57,10 +57,10 @@
                     </button>
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
-                            <h1 id="main-header-title" class="fp-font-display text-[14.5px] t-primary leading-none truncate">SABIL &amp; IMEL</h1>
-                            <span id="main-header-badge" class="fp-badge fp-badge-mono">BERANDA</span>
+                            <h1 id="main-header-title" class="fp-font-display text-[16px] t-primary leading-tight truncate">Sabil &amp; Imel</h1>
+                            <span id="main-header-badge" class="fp-badge fp-badge-mono">Beranda</span>
                         </div>
-                        <p id="main-header-subtitle" class="text-[11px] t-muted font-medium truncate mt-0.5">Wedding Planner</p>
+                        <p id="main-header-subtitle" class="text-[11.5px] t-muted font-medium truncate">Wedding Planner</p>
                     </div>
                 </div>
 
@@ -85,17 +85,17 @@
             <!-- SCREEN 1: BERANDA (HOME) -->
             <section id="view-home" class="wp-screen ios-scroll-content space-y-4">
 
-                <!-- Hero Countdown & Summary Card -->
+                <!-- Hero Countdown Card -->
                 <div class="fp-glass-hero p-4 space-y-3.5">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="fp-badge fp-badge-green">MENUJU HARI BAHAGIA</span>
+                        <span class="fp-badge fp-badge-green">Menuju Hari Bahagia</span>
                         <div class="flex items-center gap-1.5">
-                            <button type="button" id="btn-home-sync" aria-label="Sinkronkan sekarang" class="fp-icon-btn" style="width: 32px; height: 32px;">
+                            <button type="button" id="btn-home-sync" aria-label="Muat ulang data" class="fp-icon-btn" style="width: 34px; height: 34px;">
                                 <svg width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                                 </svg>
                             </button>
-                            <button type="button" id="btn-toggle-privacy" aria-label="Sembunyikan atau tampilkan nominal" aria-pressed="false" class="fp-icon-btn" style="width: 32px; height: 32px;">
+                            <button type="button" id="btn-toggle-privacy" aria-label="Sembunyikan atau tampilkan nominal" aria-pressed="false" class="fp-icon-btn" style="width: 34px; height: 34px;">
                                 <svg id="icon-eye-open" class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
@@ -109,96 +109,85 @@
 
                     <div class="flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <h2 id="dash-couple-name" class="fp-font-display fp-text-gradient text-[22px] leading-tight truncate">Sabil dan Imel</h2>
-                            <p id="dash-date-text" class="text-[12.5px] font-semibold t-muted mt-0.5">12 September 2027</p>
+                            <h2 id="dash-couple-name" class="fp-font-display fp-text-gradient text-[22px] leading-snug truncate">Sabil dan Imel</h2>
+                            <p id="dash-date-text" class="text-[13px] font-medium t-muted mt-0.5">12 September 2027</p>
                         </div>
-                        <div class="flex h-[70px] w-[74px] shrink-0 flex-col items-center justify-center rounded-2xl" style="background: var(--fp-ink); color: var(--fp-ink-on);">
+                        <div class="flex h-[68px] w-[72px] shrink-0 flex-col items-center justify-center rounded-2xl" style="background: var(--fp-ink); color: var(--fp-ink-on);">
                             <span id="dash-countdown-days" class="tabular-nums text-[22px] font-extrabold leading-none">0</span>
-                            <span class="mt-1 text-[9px] font-bold uppercase tracking-wider opacity-85">Hari</span>
+                            <span class="mt-1 text-[9.5px] font-bold uppercase tracking-wider opacity-85">Hari</span>
                         </div>
-                    </div>
-
-                    <div class="flex items-center justify-between border-t border-soft pt-2.5 text-[11px]">
-                        <span class="font-semibold t-muted">Status Cloud</span>
-                        <span class="inline-flex items-center gap-1.5 font-bold t-primary">
-                            <span id="home-sync-dot" class="h-2 w-2 rounded-full bg-emerald-500"></span>
-                            <span id="home-sync-text">Tersinkron Supabase</span>
-                        </span>
                     </div>
                 </div>
 
-                <!-- Active User Card -->
+                <!-- Active User Card (Pengantin) -->
                 <div class="fp-glass-card p-3.5 flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="flex items-center gap-3 min-w-0">
                         <div id="home-user-avatar" class="w-10 h-10 rounded-full flex items-center justify-center text-[13px] font-extrabold text-white shrink-0" style="background: #111318;">S</div>
                         <div class="min-w-0">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <span id="home-user-greeting" class="text-[13.5px] font-bold t-primary truncate">Halo, Tim</span>
-                                <span id="home-user-role" class="fp-badge fp-badge-mono">Tim</span>
-                            </div>
-                            <p id="home-user-email" class="text-[11px] t-muted truncate mt-0.5"></p>
+                            <p id="home-user-greeting" class="text-[14px] font-bold t-primary truncate">Halo, Sabil</p>
+                            <p id="home-user-role" class="text-[12px] font-medium t-muted truncate">Mempelai Pria</p>
                         </div>
                     </div>
-                    <button type="button" data-goto="setting" class="fp-chip-btn shrink-0">Tim</button>
+                    <button type="button" data-goto="setting" class="fp-chip-btn shrink-0">Profil</button>
                 </div>
 
                 <!-- Ringkasan Keuangan & Grafik Donut -->
                 <div class="space-y-2.5">
                     <div class="flex items-center justify-between px-1">
-                        <h2 class="fp-font-pixel text-[9.5px] t-muted">RINGKASAN BUDGET</h2>
-                        <button type="button" data-goto="budget" class="text-[11.5px] font-bold t-primary underline">Kelola Budget</button>
+                        <h2 class="fp-font-pixel text-[10.5px] t-muted">Ringkasan Budget</h2>
+                        <button type="button" data-goto="budget" class="text-[12px] font-semibold t-primary underline">Kelola Budget</button>
                     </div>
 
                     <!-- Grafik Donut Ringkasan Budget -->
                     <div class="fp-glass-card p-4 space-y-3.5">
                         <div class="flex items-center justify-between gap-2">
                             <div class="min-w-0">
-                                <p class="text-[13px] font-bold t-primary">Grafik Ringkasan Budget</p>
-                                <p id="home-donut-subtitle" class="text-[11px] t-muted truncate">Proporsi pembayaran terhadap anggaran</p>
+                                <p class="text-[13.5px] font-bold t-primary">Grafik Budget</p>
+                                <p id="home-donut-subtitle" class="text-[11.5px] t-muted truncate">Proporsi pembayaran</p>
                             </div>
                             <div id="home-donut-mode" class="grid grid-cols-2 gap-0.5 p-0.5 rounded-full bg-subtle shrink-0">
-                                <button type="button" data-donut-mode="status" aria-pressed="true" class="fp-theme-pill active text-center" style="min-height: 28px; padding: 3px 9px; font-size: 10px;">Status</button>
-                                <button type="button" data-donut-mode="event" aria-pressed="false" class="fp-theme-pill text-center" style="min-height: 28px; padding: 3px 9px; font-size: 10px;">Event</button>
+                                <button type="button" data-donut-mode="status" aria-pressed="true" class="fp-theme-pill active text-center" style="min-height: 30px; padding: 3px 10px; font-size: 11px;">Status</button>
+                                <button type="button" data-donut-mode="event" aria-pressed="false" class="fp-theme-pill text-center" style="min-height: 30px; padding: 3px 10px; font-size: 11px;">Event</button>
                             </div>
                         </div>
 
                         <div class="flex items-center gap-4">
                             <div class="wp-donut-wrap shrink-0" aria-hidden="true">
-                                <svg id="home-donut-svg" class="wp-donut-svg" width="128" height="128" viewBox="0 0 128 128">
-                                    <circle class="wp-donut-track" cx="64" cy="64" r="48" fill="none" stroke-width="14"></circle>
-                                    <g id="home-donut-segments" transform="rotate(-90 64 64)"></g>
+                                <svg id="home-donut-svg" class="wp-donut-svg" width="116" height="116" viewBox="0 0 116 116">
+                                    <circle class="wp-donut-track" cx="58" cy="58" r="44" fill="none" stroke-width="13"></circle>
+                                    <g id="home-donut-segments" transform="rotate(-90 58 58)"></g>
                                 </svg>
                                 <div class="wp-donut-center">
-                                    <span id="home-donut-pct" class="tabular-nums text-[19px] font-extrabold t-primary leading-none">0%</span>
-                                    <span id="home-donut-center-label" class="mt-1 text-[9.5px] font-semibold t-muted leading-tight text-center">Terbayar</span>
+                                    <span id="home-donut-pct" class="tabular-nums text-[18px] font-extrabold t-primary leading-none">0%</span>
+                                    <span id="home-donut-center-label" class="mt-1 text-[10px] font-semibold t-muted leading-tight text-center">Terbayar</span>
                                 </div>
                             </div>
 
-                            <div id="home-donut-legend" class="min-w-0 flex-1 space-y-2"></div>
+                            <div id="home-donut-legend" class="min-w-0 flex-1 space-y-2.5"></div>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2.5">
-                        <div class="fp-glass-card p-3.5">
-                            <p class="text-[10.5px] font-semibold t-muted">Total Anggaran</p>
-                            <p id="dash-total-budget" class="tabular-nums text-[15px] font-extrabold t-primary mt-0.5">Rp 0</p>
+                        <div class="fp-glass-card p-3.5 min-w-0">
+                            <p class="text-[11px] font-medium t-muted">Total Anggaran</p>
+                            <p id="dash-total-budget" class="tabular-nums text-[14.5px] font-extrabold t-primary mt-1 break-words">Rp 0</p>
                         </div>
-                        <div class="fp-glass-card p-3.5">
-                            <p class="text-[10.5px] font-semibold t-muted">Total Deal / Aktual</p>
-                            <p id="dash-total-actual" class="tabular-nums text-[15px] font-extrabold t-primary mt-0.5">Rp 0</p>
+                        <div class="fp-glass-card p-3.5 min-w-0">
+                            <p class="text-[11px] font-medium t-muted">Total Deal</p>
+                            <p id="dash-total-actual" class="tabular-nums text-[14.5px] font-extrabold t-primary mt-1 break-words">Rp 0</p>
                         </div>
-                        <div class="fp-glass-card p-3.5">
-                            <p class="text-[10.5px] font-semibold t-muted">Sudah Dibayar</p>
-                            <p id="dash-total-paid" class="tabular-nums text-[15px] font-extrabold t-green mt-0.5">Rp 0</p>
+                        <div class="fp-glass-card p-3.5 min-w-0">
+                            <p class="text-[11px] font-medium t-muted">Sudah Dibayar</p>
+                            <p id="dash-total-paid" class="tabular-nums text-[14.5px] font-extrabold t-green mt-1 break-words">Rp 0</p>
                         </div>
-                        <div class="fp-glass-card p-3.5">
-                            <p class="text-[10.5px] font-semibold t-muted">Sisa Tanggungan</p>
-                            <p id="dash-total-debt" class="tabular-nums text-[15px] font-extrabold t-amber mt-0.5">Rp 0</p>
+                        <div class="fp-glass-card p-3.5 min-w-0">
+                            <p class="text-[11px] font-medium t-muted">Sisa Tanggungan</p>
+                            <p id="dash-total-debt" class="tabular-nums text-[14.5px] font-extrabold t-amber mt-1 break-words">Rp 0</p>
                         </div>
                     </div>
-                    <div class="fp-glass-card p-3.5 flex items-center justify-between gap-2">
-                        <span class="text-[12px] font-semibold t-secondary">Sisa Dana (Anggaran dikurangi Deal)</span>
-                        <span id="dash-total-remaining" class="tabular-nums text-[15px] font-extrabold t-green">Rp 0</span>
+                    <div class="fp-glass-card p-3.5 flex items-center justify-between gap-3">
+                        <span class="text-[12px] font-semibold t-secondary">Sisa Anggaran</span>
+                        <span id="dash-total-remaining" class="tabular-nums text-[14.5px] font-extrabold t-green shrink-0">Rp 0</span>
                     </div>
                 </div>
 
@@ -245,34 +234,34 @@
                 </div>
 
                 <!-- Total, Compact Donut & Per-Event Budgets -->
-                <div class="fp-glass-card p-3.5 space-y-3">
-                    <div class="flex items-center gap-3">
+                <div class="fp-glass-card p-4 space-y-3.5">
+                    <div class="flex items-center gap-3.5">
                         <div class="wp-donut-wrap wp-donut-sm shrink-0" aria-hidden="true">
-                            <svg id="budget-donut-svg" class="wp-donut-svg" width="84" height="84" viewBox="0 0 84 84">
-                                <circle class="wp-donut-track" cx="42" cy="42" r="32" fill="none" stroke-width="10"></circle>
-                                <g id="budget-donut-segments" transform="rotate(-90 42 42)"></g>
+                            <svg id="budget-donut-svg" class="wp-donut-svg" width="82" height="82" viewBox="0 0 82 82">
+                                <circle class="wp-donut-track" cx="41" cy="41" r="32" fill="none" stroke-width="10"></circle>
+                                <g id="budget-donut-segments" transform="rotate(-90 41 41)"></g>
                             </svg>
                             <div class="wp-donut-center">
                                 <span id="budget-donut-pct" class="tabular-nums text-[13px] font-extrabold t-primary leading-none">0%</span>
-                                <span class="mt-0.5 text-[8px] font-semibold t-muted">Lunas</span>
+                                <span class="mt-0.5 text-[8.5px] font-semibold t-muted">Lunas</span>
                             </div>
                         </div>
 
                         <div class="min-w-0 flex-1 space-y-1.5">
-                            <label for="total-budget-input" class="block fp-font-pixel text-[9px] t-muted">TOTAL ANGGARAN</label>
+                            <label for="total-budget-input" class="block fp-font-pixel text-[10px] t-muted">Total Anggaran</label>
                             <div class="relative">
-                                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[11.5px] font-bold t-muted">Rp</span>
-                                <input id="total-budget-input" type="text" inputmode="numeric" placeholder="0" class="fp-input tabular-nums pl-9 pr-3 text-right font-extrabold">
+                                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-bold t-muted">Rp</span>
+                                <input id="total-budget-input" type="text" inputmode="numeric" placeholder="0" class="fp-input tabular-nums pl-9 pr-3 text-right font-bold">
                             </div>
                             <p id="budget-summary-actual" class="tabular-nums text-[11px] t-muted truncate">Deal: Rp 0 · Dibayar: Rp 0</p>
                         </div>
                     </div>
 
-                    <div id="budget-donut-pills" class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-soft pt-2.5 text-[10.5px]"></div>
+                    <div id="budget-donut-pills" class="grid grid-cols-2 gap-2 border-t border-soft pt-3 text-[11px]"></div>
 
                     <div class="border-t border-soft pt-3">
-                        <p class="mb-2 fp-font-pixel text-[9px] t-muted">ANGGARAN PER EVENT</p>
-                        <div id="event-budgets-list" class="grid grid-cols-2 gap-2"></div>
+                        <p class="mb-2.5 fp-font-pixel text-[10px] t-muted">Anggaran per Event</p>
+                        <div id="event-budgets-list" class="grid grid-cols-2 gap-2.5"></div>
                     </div>
                 </div>
 
@@ -358,61 +347,54 @@
                 <div id="guests-list" class="space-y-2.5"></div>
             </section>
 
-            <!-- SCREEN 5: SETTING, TIM & BACKUP -->
+            <!-- SCREEN 5: SETTING & PROFIL -->
             <section id="view-setting" class="wp-screen hidden ios-scroll-content space-y-4">
 
                 <!-- Profil Pernikahan -->
                 <div class="fp-glass-card p-4 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h2 class="fp-font-pixel text-[9.5px] t-muted">PROFIL PERNIKAHAN</h2>
-                        <span id="setting-sb-status" class="fp-badge fp-badge-green">Tersinkron Supabase</span>
-                    </div>
+                    <h2 class="fp-font-pixel text-[10.5px] t-muted">Profil Pernikahan</h2>
                     <div>
-                        <label for="setting-couple-name" class="mb-1 block text-[11.5px] font-semibold t-secondary">Nama Pasangan</label>
+                        <label for="setting-couple-name" class="mb-1 block text-[12px] font-semibold t-secondary">Nama Pasangan</label>
                         <input id="setting-couple-name" type="text" class="fp-input font-semibold">
                     </div>
                     <div>
-                        <label for="setting-wedding-date" class="mb-1 block text-[11.5px] font-semibold t-secondary">Tanggal Pernikahan</label>
+                        <label for="setting-wedding-date" class="mb-1 block text-[12px] font-semibold t-secondary">Tanggal Pernikahan</label>
                         <input id="setting-wedding-date" type="date" class="fp-input font-semibold">
                     </div>
                 </div>
 
                 <!-- Profil Saya -->
                 <div class="fp-glass-card p-4 space-y-3">
-                    <h2 class="fp-font-pixel text-[9.5px] t-muted">PROFIL AKUN SAYA</h2>
+                    <h2 class="fp-font-pixel text-[10.5px] t-muted">Profil Saya</h2>
                     <div>
-                        <label for="setting-profile-name" class="mb-1 block text-[11.5px] font-semibold t-secondary">Nama Tampilan</label>
-                        <input id="setting-profile-name" type="text" class="fp-input">
+                        <label for="setting-profile-name" class="mb-1 block text-[12px] font-semibold t-secondary">Nama Tampilan</label>
+                        <input id="setting-profile-name" type="text" placeholder="Contoh: Sabil atau Imel" class="fp-input">
                     </div>
                     <div>
-                        <label for="setting-profile-wrole" class="mb-1 block text-[11.5px] font-semibold t-secondary">Peran di Pernikahan</label>
+                        <label for="setting-profile-wrole" class="mb-1 block text-[12px] font-semibold t-secondary">Sebagai</label>
                         <select id="setting-profile-wrole" class="fp-input">
                             <option value="Mempelai Pria">Mempelai Pria</option>
                             <option value="Mempelai Wanita">Mempelai Wanita</option>
-                            <option value="Keluarga Pria">Keluarga Pria</option>
-                            <option value="Keluarga Wanita">Keluarga Wanita</option>
-                            <option value="WO / Panitia">WO / Panitia</option>
-                            <option value="Tim">Tim</option>
                         </select>
                     </div>
                     <button type="button" id="save-profile-btn" class="fp-btn fp-btn-primary w-full">Simpan Profil</button>
                 </div>
 
-                <!-- Anggota Tim Workspace -->
+                <!-- Akun Pengantin -->
                 <div class="fp-glass-card p-4 space-y-3">
                     <div class="flex items-center justify-between">
-                        <h2 class="fp-font-pixel text-[9.5px] t-muted">ANGGOTA TIM SUPABASE</h2>
-                        <span id="team-members-count" class="fp-badge fp-badge-mono">0 ANGGOTA</span>
+                        <h2 class="fp-font-pixel text-[10.5px] t-muted">Akun Pengantin</h2>
+                        <span id="team-members-count" class="fp-badge fp-badge-mono">0 / 2</span>
                     </div>
-                    <p class="text-[11.5px] t-muted leading-relaxed">
-                        Akses khusus tim internal. Akun anggota dibuat oleh admin melalui Supabase Dashboard, lalu peran aksesnya diatur di sini.
+                    <p class="text-[12px] t-muted leading-relaxed">
+                        Akses aplikasi ini khusus untuk pasangan pengantin (Sabil &amp; Imel).
                     </p>
                     <div id="team-members-list" class="space-y-2"></div>
                 </div>
 
                 <!-- Tema Tampilan -->
                 <div class="fp-glass-card p-4 space-y-2.5">
-                    <h2 class="fp-font-pixel text-[9.5px] t-muted">TEMA TAMPILAN</h2>
+                    <h2 class="fp-font-pixel text-[10.5px] t-muted">Tema Tampilan</h2>
                     <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-subtle">
                         <button type="button" class="fp-theme-pill active text-center" data-theme-mode="system">Sistem</button>
                         <button type="button" class="fp-theme-pill text-center" data-theme-mode="light">Terang</button>
@@ -422,7 +404,7 @@
 
                 <!-- Backup & Akun -->
                 <div class="fp-glass-card p-4 space-y-2.5">
-                    <h2 class="fp-font-pixel text-[9.5px] t-muted">BACKUP DATA &amp; AKUN</h2>
+                    <h2 class="fp-font-pixel text-[10.5px] t-muted">Backup &amp; Akun</h2>
                     <div class="grid grid-cols-2 gap-2">
                         <button type="button" id="export-json-btn" class="fp-btn fp-btn-glass w-full">Export JSON</button>
                         <label class="fp-btn fp-btn-glass w-full text-center">
@@ -435,10 +417,10 @@
 
                 <!-- Reset Data -->
                 <div class="fp-glass-card p-4 space-y-2.5">
-                    <h2 class="fp-font-pixel text-[9.5px] t-muted">RESET DATA</h2>
+                    <h2 class="fp-font-pixel text-[10.5px] t-muted">Reset Data</h2>
                     <button type="button" id="open-reset-btn" class="fp-btn fp-btn-danger w-full">Reset Semua Value ke 0</button>
-                    <p class="text-[11px] t-muted leading-relaxed">
-                        Mengosongkan angka anggaran, vendor, tamu, dan progres tugas ke 0. Nama pasangan, tanggal nikah, 4 Event, dan 17 kategori default tetap tersimpan.
+                    <p class="text-[11.5px] t-muted leading-relaxed">
+                        Mengosongkan angka anggaran, vendor, tamu, dan progres tugas ke 0. Nama pasangan, tanggal nikah, 4 Event, dan 17 kategori default tetap aman.
                     </p>
                 </div>
             </section>
@@ -491,15 +473,12 @@
             <aside id="nav-drawer-panel" class="px-4 overflow-y-auto no-scrollbar justify-between gap-4" aria-label="Menu Samping">
                 <div class="space-y-3.5 pt-2">
                     <div class="rounded-[20px] bg-soft p-3.5">
-                        <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center justify-between gap-2.5">
                             <div class="flex items-center gap-2.5 min-w-0 flex-1">
                                 <div id="drawer-user-avatar" class="w-10 h-10 rounded-full flex items-center justify-center font-extrabold text-[13px] shrink-0" style="background: var(--fp-ink); color: var(--fp-ink-on);">S</div>
                                 <div class="min-w-0 flex-1">
-                                    <div class="flex items-center gap-1.5">
-                                        <span id="drawer-user-name" class="text-[13px] font-bold t-primary truncate">Pengguna</span>
-                                        <span id="drawer-user-role-badge" class="hidden fp-badge fp-badge-mono shrink-0">MEMBER</span>
-                                    </div>
-                                    <div id="drawer-user-email" class="text-[10.5px] t-muted truncate"></div>
+                                    <div id="drawer-user-name" class="text-[14px] font-bold t-primary truncate">Sabil</div>
+                                    <div id="drawer-user-role" class="text-[11.5px] t-muted truncate">Mempelai Pria</div>
                                 </div>
                             </div>
                             <button type="button" id="btn-close-drawer" aria-label="Tutup menu" class="fp-icon-btn shrink-0" style="width: 32px; height: 32px;">
@@ -509,34 +488,34 @@
                     </div>
 
                     <div class="space-y-1">
-                        <div class="px-2 pb-1 fp-font-pixel text-[9px] t-muted">MENU UTAMA</div>
+                        <div class="px-2 pb-1 fp-font-pixel text-[10px] t-muted">Menu Utama</div>
                         <button type="button" class="drawer-nav-item active" data-drawer-screen="home">
                             <span>Beranda</span>
-                            <span class="text-[10px] opacity-70">Ringkasan</span>
+                            <span class="text-[11px] opacity-70">Ringkasan</span>
                         </button>
                         <button type="button" class="drawer-nav-item" data-drawer-screen="budget">
                             <span>Budget Tracker</span>
-                            <span class="fp-badge fp-badge-mono">17 ITEM</span>
+                            <span class="fp-badge fp-badge-mono">17 Item</span>
                         </button>
                         <button type="button" class="drawer-nav-item" data-drawer-screen="tasks">
                             <span>Checklist Tugas</span>
-                            <span class="fp-badge fp-badge-green">PROGRES</span>
+                            <span class="fp-badge fp-badge-green">Progres</span>
                         </button>
                         <button type="button" class="drawer-nav-item" data-drawer-screen="guests">
                             <span>Daftar Tamu</span>
                             <span class="fp-badge fp-badge-amber">RSVP</span>
                         </button>
                         <button type="button" class="drawer-nav-item" data-drawer-screen="setting">
-                            <span>Setting &amp; Tim</span>
-                            <span class="text-[10px] opacity-70">Cloud</span>
+                            <span>Setting &amp; Profil</span>
+                            <span class="text-[11px] opacity-70">Akun</span>
                         </button>
                     </div>
 
                     <!-- Theme Switcher -->
                     <div class="rounded-[18px] bg-soft p-3 space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <span class="fp-font-pixel text-[9px] t-muted">TEMA TAMPILAN</span>
-                            <span id="drawer-theme-hint" class="text-[10px] font-semibold t-muted">Ikuti HP</span>
+                            <span class="fp-font-pixel text-[10px] t-muted">Tema Tampilan</span>
+                            <span id="drawer-theme-hint" class="text-[11px] font-semibold t-muted">Ikuti HP</span>
                         </div>
                         <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-subtle">
                             <button type="button" class="fp-theme-pill active text-center" data-theme-mode="system">Sistem</button>
@@ -544,26 +523,15 @@
                             <button type="button" class="fp-theme-pill text-center" data-theme-mode="dark">Gelap</button>
                         </div>
                     </div>
-
-                    <!-- Supabase Cloud Status -->
-                    <div class="rounded-[18px] bg-soft p-3 space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <span class="fp-font-pixel text-[9px] t-muted">CLOUD SUPABASE</span>
-                        </div>
-                        <p id="drawer-cloud-status" class="text-[12px] font-bold t-green">Tersinkron Supabase</p>
-                        <button type="button" id="btn-drawer-sync" class="fp-btn fp-btn-primary w-full py-2 text-[10px]">
-                            Sinkronkan Sekarang
-                        </button>
-                    </div>
                 </div>
 
                 <div class="space-y-2.5 pt-2 border-t border-soft shrink-0">
-                    <button type="button" id="btn-drawer-logout" class="fp-btn fp-btn-danger w-full py-2.5 text-[10.5px]">
+                    <button type="button" id="btn-drawer-logout" class="fp-btn fp-btn-danger w-full py-2.5">
                         Keluar
                     </button>
-                    <div class="flex items-center justify-between px-1 text-[10px] t-muted">
-                        <span class="fp-font-pixel text-[8.5px]">SABIL &amp; IMEL</span>
-                        <span class="font-semibold">Versi 1.0</span>
+                    <div class="flex items-center justify-between px-1 text-[11px] t-muted">
+                        <span class="font-bold">Sabil &amp; Imel</span>
+                        <span class="font-medium">Versi 1.0</span>
                     </div>
                 </div>
             </aside>
@@ -589,37 +557,37 @@
         <div id="auth-overlay" style="background: var(--fp-bg-base); background-image: var(--fp-shell-grad);">
             <div id="auth-stage">
                 <div class="text-center space-y-2.5">
-                    <div class="fp-logo-glass rounded-[24px] mx-auto" style="width: 76px; height: 76px;">
-                        <svg width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <div class="fp-logo-glass rounded-[24px] mx-auto" style="width: 74px; height: 74px;">
+                        <svg width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
                         </svg>
                     </div>
                     <div>
-                        <h2 class="fp-font-display text-[19px] t-primary leading-tight">SABIL &amp; IMEL</h2>
-                        <p class="text-[11.5px] t-muted mt-0.5">Wedding Planner · Sinkronisasi Supabase</p>
+                        <h2 class="fp-font-display text-[22px] t-primary leading-tight">Sabil &amp; Imel</h2>
+                        <p class="text-[12.5px] t-muted mt-0.5">Wedding Planner</p>
                     </div>
                 </div>
 
                 <div class="fp-glass-modal w-full max-w-[344px] p-5 space-y-4">
                     <form id="auth-form" class="space-y-3.5">
                         <div>
-                            <label for="auth-email" class="block text-[11.5px] font-semibold t-secondary mb-1">Email</label>
+                            <label for="auth-email" class="block text-[12px] font-semibold t-secondary mb-1.5">Email</label>
                             <input id="auth-email" type="email" required autocomplete="email" autocapitalize="none" placeholder="nama@email.com" class="fp-input">
                         </div>
 
                         <div>
-                            <label for="auth-password" class="block text-[11.5px] font-semibold t-secondary mb-1">Password</label>
+                            <label for="auth-password" class="block text-[12px] font-semibold t-secondary mb-1.5">Password</label>
                             <input id="auth-password" type="password" required autocomplete="current-password" minlength="6" placeholder="Masukkan password" class="fp-input">
                         </div>
 
-                        <div id="auth-error-msg" role="alert" class="hidden text-[11.5px] font-semibold rounded-[12px] px-3 py-2 border"></div>
+                        <div id="auth-error-msg" role="alert" class="hidden text-[12px] font-semibold rounded-[12px] px-3 py-2 border"></div>
 
                         <button type="submit" id="btn-auth-submit" class="fp-btn fp-btn-primary w-full py-3">
                             Masuk
                         </button>
 
-                        <p class="text-[10.5px] t-muted text-center leading-relaxed">
-                            Akses khusus tim internal. Akun dikelola oleh admin melalui Supabase.
+                        <p class="text-[11px] t-muted text-center leading-relaxed">
+                            Akses khusus pengantin (Sabil &amp; Imel).
                         </p>
                     </form>
                 </div>
@@ -633,8 +601,8 @@
             <div class="fp-glass-modal fp-modal-sheet w-full max-w-[368px] max-h-[78%] flex flex-col overflow-hidden">
                 <div class="px-4 py-3.5 border-b border-soft flex items-center justify-between gap-2">
                     <div>
-                        <h3 id="notif-modal-title" class="fp-font-display text-[13.5px] t-primary">NOTIFIKASI</h3>
-                        <p class="text-[10.5px] t-muted">Aktivitas Tim Wedding Planner</p>
+                        <h3 id="notif-modal-title" class="fp-font-display text-[15px] t-primary">Notifikasi</h3>
+                        <p class="text-[11.5px] t-muted">Aktivitas Sabil &amp; Imel</p>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <button type="button" id="btn-mark-all-read" class="text-[11px] font-bold t-secondary px-2 py-1">Tandai Dibaca</button>

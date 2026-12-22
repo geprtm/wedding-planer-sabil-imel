@@ -40,10 +40,7 @@
         ],
         WEDDING_ROLES: [
             'Mempelai Pria',
-            'Mempelai Wanita',
-            'Keluarga Pria',
-            'Keluarga Wanita',
-            'WO / Panitia'
+            'Mempelai Wanita'
         ],
         AVATAR_COLORS: [
             '#111318',
@@ -54,11 +51,11 @@
             '#7C3AED'
         ],
         TAB_META: {
-            home: { title: 'SABIL & IMEL', badge: 'BERANDA', subtitle: 'Wedding Planner' },
-            budget: { title: 'BUDGET', badge: 'ANGGARAN', subtitle: '4 Event & 17 Kategori' },
-            tasks: { title: 'TUGAS', badge: 'CHECKLIST', subtitle: 'Progres Persiapan' },
-            guests: { title: 'TAMU', badge: 'RSVP', subtitle: 'Daftar Undangan' },
-            setting: { title: 'SETTING', badge: 'TIM & CLOUD', subtitle: 'Pengaturan Workspace' }
+            home: { title: 'Sabil & Imel', badge: 'Beranda', subtitle: 'Wedding Planner' },
+            budget: { title: 'Budget', badge: 'Anggaran', subtitle: '4 Event & 17 Kategori' },
+            tasks: { title: 'Tugas', badge: 'Checklist', subtitle: 'Progres Persiapan' },
+            guests: { title: 'Tamu', badge: 'RSVP', subtitle: 'Daftar Undangan' },
+            setting: { title: 'Setting', badge: 'Pengaturan', subtitle: 'Profil & Data' }
         }
     };
 

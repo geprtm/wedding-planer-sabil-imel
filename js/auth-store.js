@@ -95,14 +95,14 @@
 
         function getActorStamp() {
             const mem = syncManager.getMembership();
-            const name = (mem && mem.display_name) || (currentSession && currentSession.user && currentSession.user.email) || 'Tim';
+            const name = (mem && mem.display_name) || 'Pengantin';
             const time = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
             return name + ' · ' + time;
         }
 
         function getActorName() {
             const mem = syncManager.getMembership();
-            return (mem && mem.display_name) || (currentSession && currentSession.user && currentSession.user.email) || 'Tim';
+            return (mem && mem.display_name) || 'Pengantin';
         }
 
         function getActorId() {

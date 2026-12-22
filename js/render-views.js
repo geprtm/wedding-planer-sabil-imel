@@ -52,11 +52,8 @@
 
         function renderUserAndDrawer(state, summary) {
             const mem = summary.membership;
-            const session = store.getSession();
-            const displayName = (mem && mem.display_name) || (session && session.user && session.user.email) || 'Tim';
-            const email = (mem && mem.email) || (session && session.user && session.user.email) || '';
-            const role = (mem && mem.role) || 'member';
-            const weddingRole = (mem && mem.wedding_role) || 'Tim';
+            const displayName = (mem && mem.display_name) || 'Pengantin';
+            const weddingRole = (mem && mem.wedding_role) || 'Mempelai Pria';
             const color = (mem && mem.avatar_color) || '#111318';
             const initials = ui.getInitials(displayName);
 
@@ -68,13 +65,8 @@
             }
             const dName = document.getElementById('drawer-user-name');
             if (dName) dName.textContent = displayName;
-            const dEmail = document.getElementById('drawer-user-email');
-            if (dEmail) dEmail.textContent = email || weddingRole;
-            const dRole = document.getElementById('drawer-user-role-badge');
-            if (dRole) {
-                dRole.textContent = role.toUpperCase();
-                dRole.classList.remove('hidden');
-            }
+            const dRole = document.getElementById('drawer-user-role');
+            if (dRole) dRole.textContent = weddingRole;
 
             const hAvatar = document.getElementById('home-user-avatar');
             if (hAvatar) {
@@ -86,8 +78,6 @@
             if (hGreeting) hGreeting.textContent = 'Halo, ' + displayName;
             const hRole = document.getElementById('home-user-role');
             if (hRole) hRole.textContent = weddingRole;
-            const hEmail = document.getElementById('home-user-email');
-            if (hEmail) hEmail.textContent = email;
 
             const unread = store.getUnreadNotifCount();
             const nBadge = document.getElementById('notif-unread-badge');
@@ -107,44 +97,21 @@
         function renderSyncBanner(summary) {
             const banner = document.getElementById('sync-status-banner');
             const textEl = document.getElementById('sync-status-text');
-            const dot = document.getElementById('home-sync-dot');
-            const homeText = document.getElementById('home-sync-text');
-            const drawerStatus = document.getElementById('drawer-cloud-status');
-            const settingStatus = document.getElementById('setting-sb-status');
+            if (!banner || !textEl) return;
 
-            let label = 'Tersinkron Supabase';
-            let dotBg = '#22C55E';
             let showBanner = false;
             let bannerMsg = '';
 
             if (!store.isOnline()) {
-                label = 'Offline (Tersimpan Lokal)';
-                dotBg = '#F59E0B';
                 showBanner = true;
-                bannerMsg = 'Sedang offline. Perubahan akan disinkronkan saat online.';
+                bannerMsg = 'Sedang offline. Perubahan disimpan sementara.';
             } else if (summary.overall === 'sync_failed') {
-                label = 'Gagal Sinkron (' + summary.failedCount + ')';
-                dotBg = '#EF4444';
                 showBanner = true;
-                bannerMsg = summary.lastError || 'Gagal sinkronisasi ke Supabase.';
-            } else if (summary.overall === 'pending_sync') {
-                label = 'Menyinkronkan (' + summary.pendingCount + ')...';
-                dotBg = '#F59E0B';
-                showBanner = true;
-                bannerMsg = 'Mengirim ' + summary.pendingCount + ' perubahan ke Supabase...';
-            } else if (summary.overall === 'local_only') {
-                label = 'Mode Lokal';
-                dotBg = '#F59E0B';
+                bannerMsg = 'Gagal menyimpan perubahan. Ketuk Coba Lagi.';
             }
 
-            if (banner && textEl) {
-                banner.classList.toggle('hidden', !showBanner);
-                textEl.textContent = bannerMsg;
-            }
-            if (dot) dot.style.background = dotBg;
-            if (homeText) homeText.textContent = label;
-            if (drawerStatus) drawerStatus.textContent = label;
-            if (settingStatus) settingStatus.textContent = label;
+            banner.classList.toggle('hidden', !showBanner);
+            textEl.textContent = bannerMsg;
         }
 
         function renderHome(state) {
@@ -231,16 +198,18 @@
                 const paidPct = totals.totalAktual > 0
                     ? Math.min(100, Math.round((totals.totalDibayar / totals.totalAktual) * 100))
                     : 0;
-                bSegs.innerHTML = buildDonutSvgCircles(statusSegments, 32, 10, statusBase);
+                bSegs.innerHTML = buildDonutSvgCircles(statusSegments, 32, 10, statusBase, 41);
                 bPct.textContent = paidPct + '%';
             }
             if (bPills) {
                 bPills.innerHTML = statusSegments.map((seg) => (
-                    '<span class="inline-flex items-center gap-1.5 font-semibold t-secondary">' +
+                    '<div class="rounded-xl bg-subtle px-2.5 py-2 min-w-0">' +
+                    '<div class="flex items-center gap-1.5">' +
                     '<span class="w-2 h-2 rounded-full shrink-0" style="background:' + seg.color + '"></span>' +
-                    '<span>' + ui.esc(seg.label) + ':</span>' +
-                    '<strong class="tabular-nums t-primary">' + ui.formatRp(seg.value, true) + '</strong>' +
-                    '</span>'
+                    '<span class="truncate text-[10.5px] font-semibold t-muted">' + ui.esc(seg.label) + '</span>' +
+                    '</div>' +
+                    '<p class="tabular-nums mt-0.5 text-[12px] font-bold t-primary truncate">' + ui.formatRp(seg.value, true) + '</p>' +
+                    '</div>'
                 )).join('');
             }
 
@@ -262,8 +231,8 @@
                 }));
                 const totalEv = eventTotals.reduce((a, b) => a + b.value, 0);
 
-                if (subEl) subEl.textContent = useDeals ? 'Distribusi total deal per event' : 'Distribusi alokasi anggaran per event';
-                segsEl.innerHTML = buildDonutSvgCircles(eventTotals, 48, 14, totalEv);
+                if (subEl) subEl.textContent = useDeals ? 'Distribusi total deal per event' : 'Distribusi alokasi per event';
+                segsEl.innerHTML = buildDonutSvgCircles(eventTotals, 44, 13, totalEv, 58);
 
                 const topEv = eventTotals.slice().sort((a, b) => b.value - a.value)[0];
                 const topPct = totalEv > 0 && topEv ? Math.round((topEv.value / totalEv) * 100) : 0;
@@ -273,15 +242,15 @@
                 legendEl.innerHTML = eventTotals.map((seg) => {
                     const pct = totalEv > 0 ? Math.round((seg.value / totalEv) * 100) : 0;
                     return (
-                        '<div class="flex items-center justify-between gap-2 text-[11.5px]">' +
-                        '<div class="flex items-center gap-1.5 min-w-0">' +
+                        '<div class="min-w-0">' +
+                        '<div class="flex items-center justify-between gap-2 text-[11px]">' +
+                        '<span class="flex items-center gap-1.5 min-w-0">' +
                         '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + seg.color + '"></span>' +
                         '<span class="truncate font-semibold t-secondary">' + ui.esc(seg.label) + '</span>' +
+                        '</span>' +
+                        '<span class="tabular-nums text-[10.5px] font-semibold t-muted shrink-0">' + pct + '%</span>' +
                         '</div>' +
-                        '<div class="text-right shrink-0">' +
-                        '<span class="tabular-nums font-bold t-primary">' + ui.formatRp(seg.value, true) + '</span>' +
-                        '<span class="tabular-nums ml-1 text-[10px] t-muted">' + pct + '%</span>' +
-                        '</div>' +
+                        '<p class="tabular-nums pl-4 text-[12px] font-bold t-primary truncate">' + ui.formatRp(seg.value, true) + '</p>' +
                         '</div>'
                     );
                 }).join('');
@@ -291,10 +260,10 @@
             // Default Mode: Status Dana
             if (subEl) {
                 subEl.textContent = isOverBudget
-                    ? 'Total deal melebihi anggaran yang ditetapkan'
+                    ? 'Total deal melebihi anggaran'
                     : 'Proporsi pembayaran terhadap anggaran';
             }
-            segsEl.innerHTML = buildDonutSvgCircles(statusSegments, 48, 14, statusBase);
+            segsEl.innerHTML = buildDonutSvgCircles(statusSegments, 44, 13, statusBase, 58);
 
             const denom = totals.totalBudget > 0 ? totals.totalBudget : totals.totalAktual;
             const centerPct = denom > 0 ? Math.round((totals.totalDibayar / denom) * 100) : 0;
@@ -304,15 +273,15 @@
             legendEl.innerHTML = statusSegments.map((seg) => {
                 const pct = statusBase > 0 ? Math.round((seg.value / statusBase) * 100) : 0;
                 return (
-                    '<div class="flex items-center justify-between gap-2 text-[11.5px]">' +
-                    '<div class="flex items-center gap-1.5 min-w-0">' +
+                    '<div class="min-w-0">' +
+                    '<div class="flex items-center justify-between gap-2 text-[11px]">' +
+                    '<span class="flex items-center gap-1.5 min-w-0">' +
                     '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + seg.color + '"></span>' +
                     '<span class="truncate font-semibold t-secondary">' + ui.esc(seg.label) + '</span>' +
+                    '</span>' +
+                    '<span class="tabular-nums text-[10.5px] font-semibold t-muted shrink-0">' + pct + '%</span>' +
                     '</div>' +
-                    '<div class="text-right shrink-0">' +
-                    '<span class="tabular-nums font-bold t-primary">' + ui.formatRp(seg.value, true) + '</span>' +
-                    '<span class="tabular-nums ml-1 text-[10px] t-muted">' + pct + '%</span>' +
-                    '</div>' +
+                    '<p class="tabular-nums pl-4 text-[12px] font-bold t-primary truncate">' + ui.formatRp(seg.value, true) + '</p>' +
                     '</div>'
                 );
             }).join('');
@@ -344,12 +313,12 @@
 
                 if (!evContainer.children.length) {
                     evContainer.innerHTML = cfg.DEFAULT_EVENTS.map((ev) => (
-                        '<div class="rounded-2xl bg-subtle p-2.5">' +
-                        '<label for="ev-budget-' + ev + '" class="block text-[10px] font-bold uppercase tracking-wide t-muted">' + ui.esc(ev) + '</label>' +
-                        '<div class="relative mt-1">' +
-                        '<span class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold t-muted">Rp</span>' +
+                        '<div class="rounded-2xl bg-subtle p-2.5 min-w-0">' +
+                        '<label for="ev-budget-' + ev + '" class="block text-[10.5px] font-bold uppercase tracking-wide t-muted">' + ui.esc(ev) + '</label>' +
+                        '<div class="relative mt-1.5">' +
+                        '<span class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[12px] font-bold t-muted">Rp</span>' +
                         '<input id="ev-budget-' + ev + '" type="text" inputmode="numeric" data-ev-budget="' + ui.esc(ev) + '" ' +
-                        'class="fp-input tabular-nums pl-8 pr-2.5 py-1.5 text-right text-[13px] font-bold" style="min-height:36px;" placeholder="0">' +
+                        'class="fp-input tabular-nums pl-8 pr-2.5 py-1.5 text-right font-bold" style="min-height:40px;" placeholder="0">' +
                         '</div>' +
                         '</div>'
                     )).join('');
@@ -407,12 +376,12 @@
                     '<path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>' +
                     '</svg>' +
                     '</div>' +
-                    '<div class="mt-3 grid grid-cols-3 gap-2 border-t border-soft pt-2.5 text-[11.5px]">' +
-                    '<div><span class="block text-[9.5px] font-semibold uppercase t-muted">Disiapkan</span><span class="tabular-nums font-bold t-primary">' + ui.formatRp(disiapkan, true) + '</span></div>' +
-                    '<div><span class="block text-[9.5px] font-semibold uppercase t-muted">Deal</span><span class="tabular-nums font-bold t-primary">' + ui.formatRp(aktual, true) + '</span></div>' +
-                    '<div class="text-right"><span class="block text-[9.5px] font-semibold uppercase t-muted">Dibayar</span><span class="tabular-nums font-bold t-green">' + ui.formatRp(dibayar, true) + '</span></div>' +
+                    '<div class="mt-3 grid grid-cols-3 gap-2 border-t border-soft pt-2.5 text-[11px]">' +
+                    '<div class="min-w-0"><span class="block text-[10px] font-medium t-muted">Disiapkan</span><span class="block tabular-nums font-bold t-primary truncate mt-0.5">' + ui.formatRp(disiapkan, true) + '</span></div>' +
+                    '<div class="min-w-0"><span class="block text-[10px] font-medium t-muted">Deal</span><span class="block tabular-nums font-bold t-primary truncate mt-0.5">' + ui.formatRp(aktual, true) + '</span></div>' +
+                    '<div class="min-w-0 text-right"><span class="block text-[10px] font-medium t-muted">Dibayar</span><span class="block tabular-nums font-bold t-green truncate mt-0.5">' + ui.formatRp(dibayar, true) + '</span></div>' +
                     '</div>' +
-                    '<div class="mt-2 flex items-center justify-between border-t border-soft pt-2 text-[10.5px]">' +
+                    '<div class="mt-2.5 flex items-center justify-between gap-2 border-t border-soft pt-2 text-[11px]">' +
                     '<span class="truncate t-muted">' + (row.updated_by_name ? 'Diubah: ' + ui.esc(row.updated_by_name) : 'Belum diubah') + '</span>' +
                     '<span class="tabular-nums shrink-0 font-bold t-amber">Sisa: ' + ui.formatRp(tanggungan, true) + '</span>' +
                     '</div>' +
@@ -544,54 +513,34 @@
             const profileRole = document.getElementById('setting-profile-wrole');
             if (summary.membership) {
                 if (profileName && document.activeElement !== profileName) profileName.value = summary.membership.display_name || '';
-                if (profileRole && document.activeElement !== profileRole) profileRole.value = summary.membership.wedding_role || 'Tim';
+                if (profileRole && document.activeElement !== profileRole) {
+                    const roleVal = summary.membership.wedding_role === 'Mempelai Wanita' ? 'Mempelai Wanita' : 'Mempelai Pria';
+                    profileRole.value = roleVal;
+                }
             }
 
             const membersList = document.getElementById('team-members-list');
             const membersCount = document.getElementById('team-members-count');
-            const members = summary.members || [];
-            if (membersCount) membersCount.textContent = members.length + ' ANGGOTA';
+            const members = (summary.members || []).filter((m) => m.status === 'active');
+            if (membersCount) membersCount.textContent = members.length + ' / 2';
 
             if (membersList) {
                 if (!members.length) {
-                    membersList.innerHTML = '<p class="text-[12px] t-muted text-center py-3">Belum ada anggota terdaftar.</p>';
+                    membersList.innerHTML = '<p class="text-[12px] t-muted text-center py-3">Belum ada akun terhubung.</p>';
                 } else {
                     const myId = summary.membership ? summary.membership.id : '';
                     membersList.innerHTML = members.map((m) => {
                         const isSelf = m.id === myId;
-                        const isOwnerRow = m.role === 'owner';
-                        const statusBadge = m.status === 'revoked'
-                            ? '<span class="fp-badge fp-badge-red">NONAKTIF</span>'
-                            : '<span class="fp-badge fp-badge-mono">' + ui.esc(String(m.role || 'member').toUpperCase()) + '</span>';
-
-                        let manageHtml = '';
-                        if (canManage && !isOwnerRow && !isSelf) {
-                            const nextStatus = m.status === 'active' ? 'revoked' : 'active';
-                            const toggleLabel = m.status === 'active' ? 'Cabut' : 'Aktifkan';
-                            manageHtml =
-                                '<div class="mt-2 flex items-center gap-1.5 border-t border-soft pt-2">' +
-                                '<select aria-label="Role untuk ' + ui.esc(m.display_name) + '" data-member-role="' + ui.esc(m.id) + '" class="fp-input py-1 px-2 text-[11.5px]" style="min-height:34px;">' +
-                                '<option value="admin"' + (m.role === 'admin' ? ' selected' : '') + '>Admin</option>' +
-                                '<option value="member"' + (m.role === 'member' ? ' selected' : '') + '>Member (Edit)</option>' +
-                                '<option value="viewer"' + (m.role === 'viewer' ? ' selected' : '') + '>Viewer (Lihat saja)</option>' +
-                                '</select>' +
-                                '<button type="button" data-member-status="' + ui.esc(m.id) + '" data-next-status="' + nextStatus + '" class="fp-chip-btn shrink-0">' + toggleLabel + '</button>' +
-                                '</div>';
-                        }
-
                         return (
-                            '<div class="rounded-2xl bg-subtle p-3">' +
-                            '<div class="flex items-center justify-between gap-2.5">' +
+                            '<div class="rounded-2xl bg-subtle p-3 flex items-center justify-between gap-2.5">' +
                             '<div class="flex items-center gap-2.5 min-w-0">' +
                             '<span class="w-9 h-9 rounded-full flex items-center justify-center text-[12px] font-extrabold text-white shrink-0" style="background:' + ui.esc(m.avatar_color || '#111318') + '">' + ui.esc(ui.getInitials(m.display_name)) + '</span>' +
                             '<div class="min-w-0">' +
-                            '<p class="truncate text-[13px] font-bold t-primary">' + ui.esc(m.display_name) + (isSelf ? ' (Anda)' : '') + '</p>' +
-                            '<p class="truncate text-[11px] t-muted">' + ui.esc(m.wedding_role || 'Tim') + ' · ' + ui.esc(m.email) + '</p>' +
+                            '<p class="truncate text-[13.5px] font-bold t-primary">' + ui.esc(m.display_name) + (isSelf ? ' (Anda)' : '') + '</p>' +
+                            '<p class="truncate text-[11.5px] t-muted">' + ui.esc(m.wedding_role || 'Mempelai Pria') + '</p>' +
                             '</div>' +
                             '</div>' +
-                            statusBadge +
-                            '</div>' +
-                            manageHtml +
+                            '<span class="fp-badge fp-badge-green shrink-0">Aktif</span>' +
                             '</div>'
                         );
                     }).join('');
@@ -607,7 +556,7 @@
             if (!list) return;
             const items = state.notifications || [];
             if (!items.length) {
-                list.innerHTML = '<div class="py-10 text-center text-[12.5px] t-muted">Belum ada aktivitas tim tercatat.</div>';
+                list.innerHTML = '<div class="py-10 text-center text-[12.5px] t-muted">Belum ada aktivitas tercatat.</div>';
                 return;
             }
             list.innerHTML = items.map((n) => (
